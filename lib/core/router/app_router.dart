@@ -11,6 +11,9 @@ import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/providers/auth_providers.dart';
 import '../../features/profile/presentation/pages/role_dashboard_page.dart';
 import '../../features/map_location/presentation/providers/location_providers.dart';
+import '../../features/requests/presentation/pages/create_request_page.dart';
+import '../../features/requests/presentation/pages/request_detail_page.dart';
+import '../../features/requests/presentation/pages/requests_feed_page.dart';
 import 'dashboard_builder.dart';
 import 'route_guard.dart';
 
@@ -53,6 +56,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           final profile = ref.watch(sessionProvider).value;
           return profile == null ? const SizedBox.shrink() : PendingApprovalPage(profile: profile);
         }),
+      ),
+      GoRoute(
+        path: '/requests',
+        builder: (_, _) => const RequestsFeedPage(),
+        routes: [
+          GoRoute(path: 'new', builder: (_, _) => const CreateRequestPage()),
+          GoRoute(path: 'mine', builder: (_, _) => const RequestsFeedPage(mine: true)),
+          GoRoute(path: ':id', builder: (_, state) => RequestDetailPage(requestId: state.pathParameters['id']!)),
+        ],
       ),
       for (final role in UserRole.values) GoRoute(path: role.homeRoute, builder: (_, _) => dashboard()),
     ],

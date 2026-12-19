@@ -281,4 +281,177 @@ class AppLocalizationsUr extends AppLocalizations {
   String distanceAway(String distance) {
     return '$distance دور';
   }
+
+  @override
+  String get requestsTitle => 'درخواستیں';
+
+  @override
+  String get myRequests => 'میری درخواستیں';
+
+  @override
+  String get newRequest => 'نئی درخواست';
+
+  @override
+  String get openRequests => 'درخواستوں کی فہرست';
+
+  @override
+  String get feedEmpty => 'ان فلٹرز سے کوئی درخواست نہیں ملی۔';
+
+  @override
+  String get filterType => 'قسم';
+
+  @override
+  String get filterStatus => 'حالت';
+
+  @override
+  String get filterUrgency => 'فوری ضرورت';
+
+  @override
+  String get filterAll => 'سب';
+
+  @override
+  String get clearFilters => 'فلٹر ہٹائیں';
+
+  @override
+  String get typeFood => 'کھانا';
+
+  @override
+  String get typeClothes => 'کپڑے';
+
+  @override
+  String get typeRation => 'راشن';
+
+  @override
+  String get urgencyLow => 'کم';
+
+  @override
+  String get urgencyNormal => 'عام';
+
+  @override
+  String get urgencyHigh => 'زیادہ';
+
+  @override
+  String get urgencyCritical => 'انتہائی';
+
+  @override
+  String get statusOpen => 'کھلی';
+
+  @override
+  String get statusOffered => 'پیشکش آئی';
+
+  @override
+  String get statusAccepted => 'قبول شدہ';
+
+  @override
+  String get statusOutForDelivery => 'راستے میں';
+
+  @override
+  String get statusReceived => 'موصول';
+
+  @override
+  String get statusDistributed => 'تقسیم ہو گیا';
+
+  @override
+  String get statusClosed => 'بند';
+
+  @override
+  String get statusCancelled => 'منسوخ';
+
+  @override
+  String get statusExpired => 'میعاد ختم';
+
+  @override
+  String get fieldTitle => 'عنوان';
+
+  @override
+  String get fieldQuantity => 'مقدار';
+
+  @override
+  String get fieldNote => 'نوٹ (اختیاری)';
+
+  @override
+  String get fieldAddressHint => 'پتے کا اشارہ (نجی)';
+
+  @override
+  String get pickDeliveryPoint =>
+      'ڈیلیوری کی جگہ مقرر کرنے کے لیے نقشے پر ٹیپ کریں';
+
+  @override
+  String get addPhoto => 'تصویر شامل کریں';
+
+  @override
+  String get removePhoto => 'تصویر ہٹائیں';
+
+  @override
+  String get submitRequest => 'درخواست جمع کرائیں';
+
+  @override
+  String get requestCreated => 'درخواست بن گئی';
+
+  @override
+  String get photoNoFaces => 'براہ کرم چہروں کی تصویر نہ لیں۔';
+
+  @override
+  String get detailsTitle => 'تفصیلات';
+
+  @override
+  String get timelineTitle => 'ٹائم لائن';
+
+  @override
+  String get requestedBy => 'درخواست گزار';
+
+  @override
+  String get expiresOn => 'میعاد';
+
+  @override
+  String get actionDispatch => 'ڈیلیوری کے لیے روانہ';
+
+  @override
+  String get actionReceived => 'موصول نشان زد کریں';
+
+  @override
+  String get actionDistributed => 'تقسیم نشان زد کریں';
+
+  @override
+  String get actionClosed => 'درخواست بند کریں';
+
+  @override
+  String get actionCancelled => 'درخواست منسوخ کریں';
+
+  @override
+  String get actionExpired => 'درخواست کی میعاد ختم کریں';
+
+  @override
+  String get proofNeeded =>
+      'تقسیم نشان زد کرنے کے لیے ثبوت کی تصویر (بغیر چہرے) شامل کریں۔';
+
+  @override
+  String get takeProof => 'ثبوت کی تصویر لیں';
+
+  @override
+  String get confirmAction => 'کیا آپ واقعی ایسا کرنا چاہتے ہیں؟';
+
+  @override
+  String get keep => 'رہنے دیں';
+
+  @override
+  String get requestUpdated => 'درخواست اپ ڈیٹ ہو گئی';
+
+  @override
+  String get noActions => 'فی الحال کوئی کارروائی دستیاب نہیں۔';
+
+  @override
+  String get requestNotFound => 'یہ درخواست اب دستیاب نہیں۔';
+
+  @override
+  String get eventCreated => 'درخواست بنائی گئی';
+
+  @override
+  String get proofAttached => 'ثبوت کی تصویر منسلک ہے';
+
+  @override
+  String get quantityShort => 'مقدار';
+
+  @override
+  String get invalidField => 'براہ کرم یہ خانہ چیک کریں۔';
 }

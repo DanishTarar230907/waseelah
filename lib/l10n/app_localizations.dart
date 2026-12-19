@@ -601,6 +601,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{distance} away'**
   String distanceAway(String distance);
+
+  /// No description provided for @requestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get requestsTitle;
+
+  /// No description provided for @myRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get myRequests;
+
+  /// No description provided for @newRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New request'**
+  String get newRequest;
+
+  /// No description provided for @openRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Request feed'**
+  String get openRequests;
+
+  /// No description provided for @feedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests match these filters.'**
+  String get feedEmpty;
+
+  /// No description provided for @filterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get filterType;
+
+  /// No description provided for @filterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get filterStatus;
+
+  /// No description provided for @filterUrgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgency'**
+  String get filterUrgency;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// No description provided for @typeFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get typeFood;
+
+  /// No description provided for @typeClothes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes'**
+  String get typeClothes;
+
+  /// No description provided for @typeRation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ration'**
+  String get typeRation;
+
+  /// No description provided for @urgencyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get urgencyLow;
+
+  /// No description provided for @urgencyNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get urgencyNormal;
+
+  /// No description provided for @urgencyHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get urgencyHigh;
+
+  /// No description provided for @urgencyCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get urgencyCritical;
+
+  /// No description provided for @statusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get statusOpen;
+
+  /// No description provided for @statusOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered'**
+  String get statusOffered;
+
+  /// No description provided for @statusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get statusAccepted;
+
+  /// No description provided for @statusOutForDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get statusOutForDelivery;
+
+  /// No description provided for @statusReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get statusReceived;
+
+  /// No description provided for @statusDistributed.
+  ///
+  /// In en, this message translates to:
+  /// **'Distributed'**
+  String get statusDistributed;
+
+  /// No description provided for @statusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get statusClosed;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @statusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get statusExpired;
+
+  /// No description provided for @fieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get fieldTitle;
+
+  /// No description provided for @fieldQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get fieldQuantity;
+
+  /// No description provided for @fieldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get fieldNote;
+
+  /// No description provided for @fieldAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Address hint (private)'**
+  String get fieldAddressHint;
+
+  /// No description provided for @pickDeliveryPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to set the delivery point'**
+  String get pickDeliveryPoint;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addPhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @submitRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit request'**
+  String get submitRequest;
+
+  /// No description provided for @requestCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Request created'**
+  String get requestCreated;
+
+  /// No description provided for @photoNoFaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Please do not photograph faces.'**
+  String get photoNoFaces;
+
+  /// No description provided for @detailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get detailsTitle;
+
+  /// No description provided for @timelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get timelineTitle;
+
+  /// No description provided for @requestedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested by'**
+  String get requestedBy;
+
+  /// No description provided for @expiresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get expiresOn;
+
+  /// No description provided for @actionDispatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for delivery'**
+  String get actionDispatch;
+
+  /// No description provided for @actionReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark received'**
+  String get actionReceived;
+
+  /// No description provided for @actionDistributed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark distributed'**
+  String get actionDistributed;
+
+  /// No description provided for @actionClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Close request'**
+  String get actionClosed;
+
+  /// No description provided for @actionCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get actionCancelled;
+
+  /// No description provided for @actionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expire request'**
+  String get actionExpired;
+
+  /// No description provided for @proofNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a proof photo (no faces) to mark this as distributed.'**
+  String get proofNeeded;
+
+  /// No description provided for @takeProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Take proof photo'**
+  String get takeProof;
+
+  /// No description provided for @confirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure?'**
+  String get confirmAction;
+
+  /// No description provided for @keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get keep;
+
+  /// No description provided for @requestUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Request updated'**
+  String get requestUpdated;
+
+  /// No description provided for @noActions.
+  ///
+  /// In en, this message translates to:
+  /// **'No actions available right now.'**
+  String get noActions;
+
+  /// No description provided for @requestNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer available.'**
+  String get requestNotFound;
+
+  /// No description provided for @eventCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Request created'**
+  String get eventCreated;
+
+  /// No description provided for @proofAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof photo attached'**
+  String get proofAttached;
+
+  /// No description provided for @quantityShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get quantityShort;
+
+  /// No description provided for @invalidField.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check this field.'**
+  String get invalidField;
 }
 
 class _AppLocalizationsDelegate

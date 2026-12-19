@@ -281,4 +281,176 @@ class AppLocalizationsEn extends AppLocalizations {
   String distanceAway(String distance) {
     return '$distance away';
   }
+
+  @override
+  String get requestsTitle => 'Requests';
+
+  @override
+  String get myRequests => 'My requests';
+
+  @override
+  String get newRequest => 'New request';
+
+  @override
+  String get openRequests => 'Request feed';
+
+  @override
+  String get feedEmpty => 'No requests match these filters.';
+
+  @override
+  String get filterType => 'Type';
+
+  @override
+  String get filterStatus => 'Status';
+
+  @override
+  String get filterUrgency => 'Urgency';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String get typeFood => 'Food';
+
+  @override
+  String get typeClothes => 'Clothes';
+
+  @override
+  String get typeRation => 'Ration';
+
+  @override
+  String get urgencyLow => 'Low';
+
+  @override
+  String get urgencyNormal => 'Normal';
+
+  @override
+  String get urgencyHigh => 'High';
+
+  @override
+  String get urgencyCritical => 'Critical';
+
+  @override
+  String get statusOpen => 'Open';
+
+  @override
+  String get statusOffered => 'Offered';
+
+  @override
+  String get statusAccepted => 'Accepted';
+
+  @override
+  String get statusOutForDelivery => 'On the way';
+
+  @override
+  String get statusReceived => 'Received';
+
+  @override
+  String get statusDistributed => 'Distributed';
+
+  @override
+  String get statusClosed => 'Closed';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get statusExpired => 'Expired';
+
+  @override
+  String get fieldTitle => 'Title';
+
+  @override
+  String get fieldQuantity => 'Quantity';
+
+  @override
+  String get fieldNote => 'Note (optional)';
+
+  @override
+  String get fieldAddressHint => 'Address hint (private)';
+
+  @override
+  String get pickDeliveryPoint => 'Tap the map to set the delivery point';
+
+  @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get submitRequest => 'Submit request';
+
+  @override
+  String get requestCreated => 'Request created';
+
+  @override
+  String get photoNoFaces => 'Please do not photograph faces.';
+
+  @override
+  String get detailsTitle => 'Details';
+
+  @override
+  String get timelineTitle => 'Timeline';
+
+  @override
+  String get requestedBy => 'Requested by';
+
+  @override
+  String get expiresOn => 'Expires';
+
+  @override
+  String get actionDispatch => 'Out for delivery';
+
+  @override
+  String get actionReceived => 'Mark received';
+
+  @override
+  String get actionDistributed => 'Mark distributed';
+
+  @override
+  String get actionClosed => 'Close request';
+
+  @override
+  String get actionCancelled => 'Cancel request';
+
+  @override
+  String get actionExpired => 'Expire request';
+
+  @override
+  String get proofNeeded =>
+      'Add a proof photo (no faces) to mark this as distributed.';
+
+  @override
+  String get takeProof => 'Take proof photo';
+
+  @override
+  String get confirmAction => 'Are you sure?';
+
+  @override
+  String get keep => 'Keep';
+
+  @override
+  String get requestUpdated => 'Request updated';
+
+  @override
+  String get noActions => 'No actions available right now.';
+
+  @override
+  String get requestNotFound => 'This request is no longer available.';
+
+  @override
+  String get eventCreated => 'Request created';
+
+  @override
+  String get proofAttached => 'Proof photo attached';
+
+  @override
+  String get quantityShort => 'Qty';
+
+  @override
+  String get invalidField => 'Please check this field.';
 }

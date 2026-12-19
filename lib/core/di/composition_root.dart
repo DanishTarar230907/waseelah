@@ -23,6 +23,9 @@ import '../../features/requests/data/datasources/request_remote_data_source.dart
 import '../../features/requests/data/repositories/request_repository_impl.dart';
 import '../../features/requests/domain/repositories/request_repository.dart';
 import '../../features/requests/domain/usecases/get_nearby_requests.dart';
+import '../../features/requests/domain/usecases/request_usecases.dart';
+import '../storage/photo_storage.dart';
+import '../storage/supabase_photo_storage.dart';
 import '../../features/sectors/data/datasources/sector_data_sources.dart';
 import '../../features/sectors/data/repositories/sector_repository_impl.dart';
 import '../../features/sectors/domain/repositories/sector_repository.dart';
@@ -75,6 +78,15 @@ final setCandidateLocationProvider = Provider((ref) => SetCandidateLocation(ref.
 
 final requestRepositoryProvider = Provider<RequestRepository>((ref) => RequestRepositoryImpl(SupabaseRequestRemoteDataSource(ref.watch(supabaseClientProvider))));
 final getNearbyRequestsProvider = Provider((ref) => GetNearbyRequests(ref.watch(requestRepositoryProvider)));
+final watchRequestFeedProvider = Provider((ref) => WatchRequestFeed(ref.watch(requestRepositoryProvider)));
+final watchRequestProvider = Provider((ref) => WatchRequest(ref.watch(requestRepositoryProvider)));
+final watchRequestEventsProvider = Provider((ref) => WatchRequestEvents(ref.watch(requestRepositoryProvider)));
+final createRequestProvider = Provider((ref) => CreateRequest(ref.watch(requestRepositoryProvider)));
+final advanceRequestProvider = Provider((ref) => AdvanceRequest(ref.watch(requestRepositoryProvider)));
+
+// ---- photos ---------------------------------------------------------------------------------------------------------
+final photoStorageProvider = Provider<PhotoStorage>((ref) => SupabasePhotoStorage(ref.watch(supabaseClientProvider)));
+final photoPickerProvider = Provider<PhotoPicker>((ref) => const ImagePickerPhotoPicker());
 
 final providerRepositoryProvider = Provider<ProviderRepository>((ref) => ProviderRepositoryImpl(SupabaseProviderRemoteDataSource(ref.watch(supabaseClientProvider))));
 final getNearbyProvidersProvider = Provider((ref) => GetNearbyProviders(ref.watch(providerRepositoryProvider)));
