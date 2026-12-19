@@ -12,48 +12,54 @@ join (values (5, 73.1000::float8), (6, 73.0800), (7, 73.0580), (8, 73.0400), (9,
 on conflict (code) do nothing;
 
 -- ---------------------------------------------------------------- demo users
-drop table if exists _demo;
-create table _demo (email text, full_name text, role text, sector text, org_name text, provider_type text, phone text, lat float8, lng float8);
-insert into _demo values
-  ('admin@waseelah.test',     'Admin Aisha',          'admin',        null,  null,                    null,           '+92 300 0000001', null,    null),
-  ('donor@waseelah.test',     'Donor Daniyal',        'donor',        'F-7', null,                    null,           '+92 300 0000002', null,    null),
-  ('candidate@waseelah.test', 'Candidate Bilal',      'candidate',    'F-7', null,                    null,           '+92 300 0000003', 33.7215, 73.0560),
-  ('candidate2@waseelah.test','Candidate Sana',       'candidate',    'G-9', null,                    null,           '+92 300 0000004', 33.6955, 73.0230),
-  ('org@waseelah.test',       'Saylani-style Kitchen','organization', 'F-8', 'Rahmat Soup Kitchen',   'soup_kitchen', '+92 300 0000005', 33.7140, 73.0390),
-  ('business@waseelah.test',  'Bakery Manager',       'business',     'F-6', 'Golden Crust Bakery',   'bakery',       '+92 300 0000006', 33.7290, 73.0770);
+-- One single statement: no helper tables, so it also works where the SQL editor pools connections.
+do $$
+declare d record; v_id uuid; v_sector uuid;
+begin
+  for d in
+    select * from jsonb_to_recordset('[
+      {"email":"admin@waseelah.test",     "full_name":"Admin Aisha",           "role":"admin",        "sector":null,  "org_name":null,                  "provider_type":null,           "phone":"+92 300 0000001", "lat":null,    "lng":null},
+      {"email":"donor@waseelah.test",     "full_name":"Donor Daniyal",         "role":"donor",        "sector":"F-7", "org_name":null,                  "provider_type":null,           "phone":"+92 300 0000002", "lat":null,    "lng":null},
+      {"email":"candidate@waseelah.test", "full_name":"Candidate Bilal",       "role":"candidate",    "sector":"F-7", "org_name":null,                  "provider_type":null,           "phone":"+92 300 0000003", "lat":33.7215, "lng":73.0560},
+      {"email":"candidate2@waseelah.test","full_name":"Candidate Sana",        "role":"candidate",    "sector":"G-9", "org_name":null,                  "provider_type":null,           "phone":"+92 300 0000004", "lat":33.6955, "lng":73.0230},
+      {"email":"org@waseelah.test",       "full_name":"Saylani-style Kitchen", "role":"organization", "sector":"F-8", "org_name":"Rahmat Soup Kitchen",  "provider_type":"soup_kitchen", "phone":"+92 300 0000005", "lat":33.7140, "lng":73.0390},
+      {"email":"business@waseelah.test",  "full_name":"Bakery Manager",        "role":"business",     "sector":"F-6", "org_name":"Golden Crust Bakery",  "provider_type":"bakery",       "phone":"+92 300 0000006", "lat":33.7290, "lng":73.0770}
+    ]'::jsonb) as x(email text, full_name text, role text, sector text, org_name text, provider_type text, phone text, lat float8, lng float8)
+  loop
+    select id into v_id from auth.users where email = d.email;
+    if v_id is null then
+      v_id := gen_random_uuid();
+      select id into v_sector from sectors where code = d.sector;
+      insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+                              created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change)
+      values ('00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated', d.email,
+              crypt('Demo@1234', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb,
+              jsonb_strip_nulls(jsonb_build_object('full_name', d.full_name, 'role', d.role, 'phone', d.phone, 'sector_id', v_sector,
+                                                   'org_name', d.org_name, 'provider_type', d.provider_type)),
+              now(), now(), '', '', '', '');
+      insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+      values (gen_random_uuid(), v_id, v_id::text, jsonb_build_object('sub', v_id::text, 'email', d.email), 'email', now(), now(), now());
+    end if;
 
-insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
-                        created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change)
-select '00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated', d.email,
-       crypt('Demo@1234', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb,
-       jsonb_strip_nulls(jsonb_build_object('full_name', d.full_name, 'role', d.role, 'phone', d.phone,
-         'sector_id', (select s.id from sectors s where s.code = d.sector),
-         'org_name', d.org_name, 'provider_type', d.provider_type)),
-       now(), now(), '', '', '', ''
-from _demo d
-where not exists (select 1 from auth.users u where u.email = d.email);
+    -- the signup trigger created the profile; approve the demo account (admin is promoted explicitly)
+    update profiles set verification = 'approved', role = case when d.role = 'admin' then 'admin'::user_role else role end where id = v_id;
 
-insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
-select gen_random_uuid(), u.id, u.id::text, jsonb_build_object('sub', u.id::text, 'email', u.email), 'email', now(), now(), now()
-from auth.users u join _demo d on d.email = u.email
-where not exists (select 1 from auth.identities i where i.user_id = u.id);
+    if d.role = 'candidate' then
+      update candidate_profiles set location = coarse_point(st_setsrid(st_makepoint(d.lng, d.lat), 4326)::geography),
+             bio = 'Volunteer for ' || d.sector || ' - hospital front and market area.' where user_id = v_id;
+    elsif d.role in ('organization', 'business') then
+      update provider_profiles set location = coarse_point(st_setsrid(st_makepoint(d.lng, d.lat), 4326)::geography),
+             capacity_per_day = case when d.provider_type = 'soup_kitchen' then 150 else 40 end,
+             inventory_note = case when d.provider_type = 'soup_kitchen' then 'Cooked meals, daily.' else 'Bread, buns and pastries close to expiry.' end
+       where user_id = v_id;
+    end if;
 
--- the signup trigger created profiles; now promote the demo accounts and fill role-specific details
-update profiles p set role = 'admin', verification = 'approved' from auth.users u where u.id = p.id and u.email = 'admin@waseelah.test';
-update profiles p set verification = 'approved' from auth.users u join _demo d on d.email = u.email where u.id = p.id;
-
-update candidate_profiles c set location = coarse_point(st_setsrid(st_makepoint(d.lng, d.lat), 4326)::geography), bio = 'Volunteer for ' || d.sector || ' - hospital front and market area.'
-from auth.users u join _demo d on d.email = u.email where u.id = c.user_id and d.role = 'candidate';
-
-update provider_profiles pp set location = coarse_point(st_setsrid(st_makepoint(d.lng, d.lat), 4326)::geography),
-       capacity_per_day = case when d.provider_type = 'soup_kitchen' then 150 else 40 end,
-       inventory_note = case when d.provider_type = 'soup_kitchen' then 'Cooked meals, daily.' else 'Bread, buns and pastries close to expiry.' end
-from auth.users u join _demo d on d.email = u.email where u.id = pp.user_id and d.role in ('organization', 'business');
-
-update private_contacts pc set phone = d.phone,
-       address = case when d.role = 'candidate' then 'House 12, Street 4, ' || d.sector when d.org_name is not null then d.org_name || ', ' || d.sector else null end,
-       exact_location = case when d.lat is not null then st_setsrid(st_makepoint(d.lng, d.lat), 4326)::geography end
-from auth.users u join _demo d on d.email = u.email where u.id = pc.user_id;
+    update private_contacts set phone = d.phone,
+           address = case when d.role = 'candidate' then 'House 12, Street 4, ' || d.sector when d.org_name is not null then d.org_name || ', ' || d.sector else null end,
+           exact_location = case when d.lat is not null then st_setsrid(st_makepoint(d.lng, d.lat), 4326)::geography end
+     where user_id = v_id;
+  end loop;
+end $$;
 
 -- ---------------------------------------------------------------- demo requests in different lifecycle stages
 do $$
@@ -105,4 +111,3 @@ begin
   select d.id, c1, s7, 'Cooked biryani, enough for 3 people', 3, 'pickup' from auth.users d where d.email = 'donor@waseelah.test';
 end $$;
 
-drop table if exists _demo;
