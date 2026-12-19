@@ -11,26 +11,26 @@ create or replace function coarse_point(g geography) returns geography language 
   select st_snaptogrid(g::geometry, 0.002)::geography
 $$;
 
-create or replace function is_admin() returns boolean language sql stable security definer set search_path = public as $$
+create or replace function is_admin() returns boolean language sql stable security definer set search_path = public, extensions as $$
   select exists (select 1 from profiles where id = auth.uid() and role = 'admin' and not is_banned)
 $$;
 
-create or replace function is_verified_user(uid uuid) returns boolean language sql stable security definer set search_path = public as $$
+create or replace function is_verified_user(uid uuid) returns boolean language sql stable security definer set search_path = public, extensions as $$
   select exists (select 1 from profiles where id = uid and verification = 'approved' and not is_banned)
 $$;
 
-create or replace function role_of(uid uuid) returns user_role language sql stable security definer set search_path = public as $$
+create or replace function role_of(uid uuid) returns user_role language sql stable security definer set search_path = public, extensions as $$
   select role from profiles where id = uid
 $$;
 
 create or replace function _notify(p_user uuid, p_title text, p_body text, p_data jsonb default '{}'::jsonb)
-returns void language sql security definer set search_path = public as $$
+returns void language sql security definer set search_path = public, extensions as $$
   insert into notifications (user_id, title, body, data) values (p_user, p_title, p_body, p_data)
 $$;
 
 -- ---------------------------------------------------------------- signup
 -- Profile (and role-specific rows) are created from the sign-up metadata. The role "admin" can never be self-assigned.
-create or replace function handle_new_user() returns trigger language plpgsql security definer set search_path = public as $$
+create or replace function handle_new_user() returns trigger language plpgsql security definer set search_path = public, extensions as $$
 declare
   meta jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
   r user_role := 'donor';
@@ -73,7 +73,7 @@ language sql immutable as $$
 $$;
 
 create or replace function _apply_transition(p_request uuid, p_to request_status, p_actor uuid, p_proof text, p_note text)
-returns requests language plpgsql security definer set search_path = public as $$
+returns requests language plpgsql security definer set search_path = public, extensions as $$
 declare r requests; old_status request_status;
 begin
   select * into r from requests where id = p_request for update;
@@ -92,7 +92,7 @@ end $$;
 create or replace function create_request(
   p_type request_type, p_title text, p_quantity int, p_note text, p_urgency urgency,
   p_lat float8, p_lng float8, p_address_hint text, p_photo_path text)
-returns requests language plpgsql security definer set search_path = public as $$
+returns requests language plpgsql security definer set search_path = public, extensions as $$
 declare uid uuid := auth.uid(); v_sector uuid; r requests; pt geography;
 begin
   if uid is null or role_of(uid) <> 'candidate' then raise exception 'forbidden: only candidates create requests' using errcode = '42501'; end if;
@@ -113,7 +113,7 @@ end $$;
 
 -- Candidate / provider / admin driven transitions (accepting an offer has its own function).
 create or replace function advance_request(p_request uuid, p_to request_status, p_proof text default null, p_note text default null)
-returns requests language plpgsql security definer set search_path = public as $$
+returns requests language plpgsql security definer set search_path = public, extensions as $$
 declare uid uuid := auth.uid(); r requests; v_provider uuid;
 begin
   if uid is null or not is_verified_user(uid) then raise exception 'forbidden' using errcode = '42501'; end if;
@@ -146,7 +146,7 @@ end $$;
 
 -- ---------------------------------------------------------------- offers
 create or replace function make_offer(p_request uuid, p_message text, p_eta timestamptz default null, p_listing uuid default null)
-returns offers language plpgsql security definer set search_path = public as $$
+returns offers language plpgsql security definer set search_path = public, extensions as $$
 declare uid uuid := auth.uid(); r requests; o offers;
 begin
   if uid is null or role_of(uid) not in ('organization', 'business') then raise exception 'forbidden: only providers make offers' using errcode = '42501'; end if;
@@ -165,7 +165,7 @@ begin
   return o;
 end $$;
 
-create or replace function accept_offer(p_offer uuid) returns requests language plpgsql security definer set search_path = public as $$
+create or replace function accept_offer(p_offer uuid) returns requests language plpgsql security definer set search_path = public, extensions as $$
 declare uid uuid := auth.uid(); o offers; r requests;
 begin
   select * into o from offers where id = p_offer for update;
@@ -181,7 +181,7 @@ begin
   return r;
 end $$;
 
-create or replace function withdraw_offer(p_offer uuid) returns offers language plpgsql security definer set search_path = public as $$
+create or replace function withdraw_offer(p_offer uuid) returns offers language plpgsql security definer set search_path = public, extensions as $$
 declare uid uuid := auth.uid(); o offers; r requests;
 begin
   select * into o from offers where id = p_offer for update;
@@ -197,7 +197,7 @@ end $$;
 
 -- ---------------------------------------------------------------- donor offers
 create or replace function create_donation_offer(p_candidate uuid, p_description text, p_quantity int, p_mode donation_mode)
-returns donation_offers language plpgsql security definer set search_path = public as $$
+returns donation_offers language plpgsql security definer set search_path = public, extensions as $$
 declare uid uuid := auth.uid(); v_sector uuid; d donation_offers;
 begin
   if uid is null or role_of(uid) <> 'donor' or not is_verified_user(uid) then raise exception 'forbidden' using errcode = '42501'; end if;
@@ -211,7 +211,7 @@ begin
 end $$;
 
 create or replace function respond_donation_offer(p_id uuid, p_to donation_status) returns donation_offers
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare uid uuid := auth.uid(); d donation_offers;
 begin
   select * into d from donation_offers where id = p_id for update;
@@ -230,7 +230,7 @@ end $$;
 
 -- ---------------------------------------------------------------- admin
 create or replace function admin_set_verification(p_user uuid, p_status verification_status) returns profiles
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare p profiles;
 begin
   if not is_admin() then raise exception 'forbidden' using errcode = '42501'; end if;
@@ -240,7 +240,7 @@ begin
 end $$;
 
 create or replace function admin_set_banned(p_user uuid, p_banned boolean) returns profiles
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare p profiles;
 begin
   if not is_admin() then raise exception 'forbidden' using errcode = '42501'; end if;
@@ -248,7 +248,7 @@ begin
   return p;
 end $$;
 
-create or replace function admin_stats() returns jsonb language plpgsql stable security definer set search_path = public as $$
+create or replace function admin_stats() returns jsonb language plpgsql stable security definer set search_path = public, extensions as $$
 begin
   if not is_admin() then raise exception 'forbidden' using errcode = '42501'; end if;
   return jsonb_build_object(
@@ -261,7 +261,7 @@ begin
 end $$;
 
 -- Candidate impact numbers shown on their dashboard.
-create or replace function candidate_stats(p_candidate uuid default auth.uid()) returns jsonb language sql stable security definer set search_path = public as $$
+create or replace function candidate_stats(p_candidate uuid default auth.uid()) returns jsonb language sql stable security definer set search_path = public, extensions as $$
   select jsonb_build_object(
     'requests_total', count(*),
     'distributed',    count(*) filter (where status in ('distributed', 'closed')),
@@ -270,7 +270,7 @@ create or replace function candidate_stats(p_candidate uuid default auth.uid()) 
 $$;
 
 -- ---------------------------------------------------------------- expiry sweep (run by pg_cron or a scheduled Edge Function)
-create or replace function expire_stale() returns int language plpgsql security definer set search_path = public as $$
+create or replace function expire_stale() returns int language plpgsql security definer set search_path = public, extensions as $$
 declare rec record; n int := 0;
 begin
   for rec in select id from requests where expires_at < now() and status in ('open', 'offered') loop

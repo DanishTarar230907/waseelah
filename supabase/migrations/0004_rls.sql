@@ -17,7 +17,7 @@ alter table device_tokens      enable row level security;
 alter table reports            enable row level security;
 
 -- Two users may see each other's phone/address only after an offer between them has been accepted.
-create or replace function can_see_contact(p_owner uuid) returns boolean language sql stable security definer set search_path = public as $$
+create or replace function can_see_contact(p_owner uuid) returns boolean language sql stable security definer set search_path = public, extensions as $$
   select auth.uid() = p_owner
       or is_admin()
       or exists (select 1 from offers o join requests r on r.id = o.request_id
@@ -28,7 +28,7 @@ create or replace function can_see_contact(p_owner uuid) returns boolean languag
                     and ((d.candidate_id = auth.uid() and d.donor_id = p_owner) or (d.donor_id = auth.uid() and d.candidate_id = p_owner)))
 $$;
 
-create or replace function can_see_request_private(p_request uuid) returns boolean language sql stable security definer set search_path = public as $$
+create or replace function can_see_request_private(p_request uuid) returns boolean language sql stable security definer set search_path = public, extensions as $$
   select is_admin()
       or exists (select 1 from requests r where r.id = p_request and r.candidate_id = auth.uid())
       or exists (select 1 from offers o join requests r on r.id = o.request_id

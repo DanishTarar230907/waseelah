@@ -9,7 +9,7 @@ See [PLAN.md](PLAN.md). Phases 0-1 are done: backend schema + RLS + business-rul
 
 ## Setup (about 5 minutes)
 1. **Create a Supabase project** at supabase.com.
-2. In the SQL editor run, in order: `supabase/migrations/0001` ... `0006`, then `supabase/seed.sql` (adds sectors and demo accounts).
+2. In the Supabase SQL editor paste the whole of `supabase/setup_all.sql` (migrations 0001-0006 + seed: sectors and demo accounts) and press **Run** once. Regenerate it with `bash supabase/build_setup.sh` after editing a migration.
    Realtime and storage buckets are created by the migrations; enable *Email* auth (and optionally *Phone*) under Authentication -> Providers. For quick testing turn **Confirm email** off.
 3. `copy .env.example .env` and fill `SUPABASE_URL` and `SUPABASE_ANON_KEY` (Project Settings -> API).
 4. `flutter pub get` then `flutter run` (add `-d chrome` / `-d windows` / a device id).
