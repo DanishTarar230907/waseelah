@@ -7,10 +7,13 @@ import '../../../../core/di/composition_root.dart';
 import '../../../../core/storage/photo_storage.dart';
 import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/common_widgets.dart';
+import '../../../../core/widgets/expiry_countdown.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../domain/entities/delivery_request.dart';
+import '../../domain/entities/request_enums.dart';
 import '../../domain/entities/request_state_machine.dart';
+import '../../../offers/presentation/widgets/offers_section.dart';
 import '../providers/request_providers.dart';
 import '../widgets/request_labels.dart';
 import '../widgets/status_timeline.dart';
@@ -97,6 +100,7 @@ class _Body extends ConsumerWidget {
             _Row(l.sectorLabel, request.sectorCode),
             _Row(l.requestedBy, request.candidateName),
             _Row(l.expiresOn, formatDateTime(request.expiresAt)),
+            if (!RequestStateMachine.isTerminal(request.status) && request.status.index <= RequestStatus.offered.index) Padding(padding: const EdgeInsets.only(top: 4), child: ExpiryCountdown(expiresAt: request.expiresAt)),
             if (request.note.isNotEmpty) ...[const Divider(height: 24), Text(request.note)],
           ]),
         ),
@@ -112,6 +116,7 @@ class _Body extends ConsumerWidget {
       else if (!RequestStateMachine.isTerminal(request.status))
         Text(l.noActions, style: theme.textTheme.bodySmall),
       if (actions.any((a) => a.requiresProof)) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.proofNeeded, style: theme.textTheme.bodySmall)),
+      OffersSection(request: request),
       const SizedBox(height: 24),
       Text(l.timelineTitle, style: theme.textTheme.titleMedium),
       const SizedBox(height: 12),

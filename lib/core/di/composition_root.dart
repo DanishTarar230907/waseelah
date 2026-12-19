@@ -10,6 +10,14 @@ import '../../features/candidates/data/datasources/candidate_remote_data_source.
 import '../../features/candidates/data/repositories/candidate_repository_impl.dart';
 import '../../features/candidates/domain/repositories/candidate_repository.dart';
 import '../../features/candidates/domain/usecases/candidate_usecases.dart';
+import '../../features/offers/data/datasources/offer_remote_data_source.dart';
+import '../../features/offers/data/repositories/offer_repository_impl.dart';
+import '../../features/offers/domain/repositories/offer_repository.dart';
+import '../../features/offers/domain/usecases/offer_usecases.dart';
+import '../../features/surplus_listings/data/datasources/surplus_remote_data_source.dart';
+import '../../features/surplus_listings/data/repositories/surplus_repository_impl.dart';
+import '../../features/surplus_listings/domain/repositories/surplus_repository.dart';
+import '../../features/surplus_listings/domain/usecases/surplus_usecases.dart';
 import '../../features/map_location/data/geolocator_location_service.dart';
 import '../../features/map_location/domain/repositories/location_service.dart';
 import '../../features/map_location/domain/usecases/map_usecases.dart';
@@ -83,6 +91,20 @@ final watchRequestProvider = Provider((ref) => WatchRequest(ref.watch(requestRep
 final watchRequestEventsProvider = Provider((ref) => WatchRequestEvents(ref.watch(requestRepositoryProvider)));
 final createRequestProvider = Provider((ref) => CreateRequest(ref.watch(requestRepositoryProvider)));
 final advanceRequestProvider = Provider((ref) => AdvanceRequest(ref.watch(requestRepositoryProvider)));
+
+// ---- offers + surplus -----------------------------------------------------------------------------------------------
+final offerRepositoryProvider = Provider<OfferRepository>((ref) => OfferRepositoryImpl(SupabaseOfferRemoteDataSource(ref.watch(supabaseClientProvider))));
+final watchRequestOffersProvider = Provider((ref) => WatchRequestOffers(ref.watch(offerRepositoryProvider)));
+final watchMyOffersProvider = Provider((ref) => WatchMyOffers(ref.watch(offerRepositoryProvider)));
+final makeOfferProvider = Provider((ref) => MakeOffer(ref.watch(offerRepositoryProvider)));
+final acceptOfferProvider = Provider((ref) => AcceptOffer(ref.watch(offerRepositoryProvider)));
+final withdrawOfferProvider = Provider((ref) => WithdrawOffer(ref.watch(offerRepositoryProvider)));
+
+final surplusRepositoryProvider = Provider<SurplusRepository>((ref) => SurplusRepositoryImpl(SupabaseSurplusRemoteDataSource(ref.watch(supabaseClientProvider))));
+final watchAvailableSurplusProvider = Provider((ref) => WatchAvailableSurplus(ref.watch(surplusRepositoryProvider)));
+final watchMyListingsProvider = Provider((ref) => WatchMyListings(ref.watch(surplusRepositoryProvider)));
+final createListingProvider = Provider((ref) => CreateListing(ref.watch(surplusRepositoryProvider)));
+final deactivateListingProvider = Provider((ref) => DeactivateListing(ref.watch(surplusRepositoryProvider)));
 
 // ---- photos ---------------------------------------------------------------------------------------------------------
 final photoStorageProvider = Provider<PhotoStorage>((ref) => SupabasePhotoStorage(ref.watch(supabaseClientProvider)));

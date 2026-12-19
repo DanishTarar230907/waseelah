@@ -1,7 +1,6 @@
-import 'dart:async';
-
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../../core/network/live_query.dart';
 import '../../../map_location/domain/entities/nearby.dart';
 import '../../domain/entities/delivery_request.dart';
 import '../../domain/entities/new_request.dart';
@@ -53,57 +52,15 @@ final class SupabaseRequestRemoteDataSource implements RequestRemoteDataSource {
   }
 
   @override
-  Stream<List<DeliveryRequest>> watchFeed(RequestFilter filter) => _live(table: 'requests', fetch: () => _fetchFeed(filter));
+  Stream<List<DeliveryRequest>> watchFeed(RequestFilter filter) => liveQuery(_client, sources: const [LiveSource('requests')], fetch: () => _fetchFeed(filter));
 
   @override
-  Stream<DeliveryRequest?> watchRequest(String id) => _live(table: 'requests', filterColumn: 'id', filterValue: id, extraTable: 'offers', fetch: () => _fetchOne(id));
+  Stream<DeliveryRequest?> watchRequest(String id) =>
+      liveQuery(_client, sources: [LiveSource('requests', column: 'id', value: id), const LiveSource('offers')], fetch: () => _fetchOne(id));
 
   @override
-  Stream<List<DeliveryEvent>> watchEvents(String requestId) => _live(table: 'delivery_events', filterColumn: 'request_id', filterValue: requestId, fetch: () => _fetchEvents(requestId));
-
-  /// Emits [fetch] once, then again after every Realtime change on [table] (views cannot be subscribed to directly).
-  Stream<T> _live<T>({required String table, required Future<T> Function() fetch, String? filterColumn, String? filterValue, String? extraTable}) {
-    late final StreamController<T> controller;
-    final channels = <RealtimeChannel>[];
-
-    Future<void> refresh() async {
-      try {
-        final value = await fetch();
-        if (!controller.isClosed) controller.add(value);
-      } catch (e, st) {
-        if (!controller.isClosed) controller.addError(e, st);
-      }
-    }
-
-    RealtimeChannel listen(String t, {bool filtered = true}) {
-      final name = 'wsl-$t-${DateTime.now().microsecondsSinceEpoch}';
-      return _client
-          .channel(name)
-          .onPostgresChanges(
-            event: PostgresChangeEvent.all,
-            schema: 'public',
-            table: t,
-            filter: filtered && filterColumn != null && filterValue != null ? PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: filterColumn, value: filterValue) : null,
-            callback: (_) => refresh(),
-          )
-          .subscribe();
-    }
-
-    controller = StreamController<T>(
-      onListen: () {
-        refresh();
-        channels.add(listen(table));
-        if (extraTable != null) channels.add(listen(extraTable, filtered: false));
-      },
-      onCancel: () async {
-        for (final c in channels) {
-          await _client.removeChannel(c);
-        }
-        await controller.close();
-      },
-    );
-    return controller.stream;
-  }
+  Stream<List<DeliveryEvent>> watchEvents(String requestId) =>
+      liveQuery(_client, sources: [LiveSource('delivery_events', column: 'request_id', value: requestId)], fetch: () => _fetchEvents(requestId));
 
   @override
   Future<String> create(NewRequest r) async {

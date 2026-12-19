@@ -9,7 +9,7 @@ abstract final class Routes {
   static const pending = '/pending';
 
   /// Screens every signed-in user may open (feature pages register their shared detail routes here).
-  static const sharedPrefixes = ['/requests', '/profile', '/notifications', '/sectors'];
+  static const sharedPrefixes = ['/requests', '/offers', '/surplus', '/profile', '/notifications', '/sectors'];
 }
 
 enum SessionStatus { loading, signedOut, signedIn }

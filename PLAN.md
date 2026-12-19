@@ -16,7 +16,7 @@ Full detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - [x] **Phase 1** - auth end to end (email + phone OTP), role selection + registration, profiles, admin-approval gate, role-based router guard, EN/UR strings, unit + widget tests
 - [x] **Phase 2** - sectors UI, location + map (flutter_map behind `MapService`), candidate registration per sector, nearby candidates (PostGIS RPC already in `0003`)
 - [x] **Phase 3** - requests: create, realtime feed, filters, detail page with timeline, request state machine (domain) + tests
-- [ ] **Phase 4** - offers + surplus listings, provider dashboards, expiry countdown, lifecycle with proof-photo upload
+- [x] **Phase 4** - offers + surplus listings, provider dashboards, expiry countdown, lifecycle with proof-photo upload
 - [ ] **Phase 5** - donor offers, notifications (+ Edge Function / FCM), admin dashboard
 - [ ] **Phase 6** - polish, Urdu completeness, impact stats, remaining tests, release APK, bug sweep
 

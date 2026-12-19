@@ -182,5 +182,78 @@
   "eventCreated": "درخواست بنائی گئی",
   "proofAttached": "ثبوت کی تصویر منسلک ہے",
   "quantityShort": "مقدار",
-  "invalidField": "براہ کرم یہ خانہ چیک کریں۔"
+  "invalidField": "براہ کرم یہ خانہ چیک کریں۔",
+  "offersTitle": "پیشکشیں",
+  "makeOffer": "پیشکش کریں",
+  "offerMessage": "پیغام (اختیاری)",
+  "offerEta": "آپ کب پہنچا سکتے ہیں؟",
+  "offerEtaNone": "وقت نہیں بتایا",
+  "inHours": "{hours} گھنٹے میں",
+  "@inHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "tomorrow": "کل",
+  "offerFromListing": "میری فاضل خوراک کی فہرست سے",
+  "offerNoListing": "کوئی نہیں",
+  "sendOffer": "پیشکش بھیجیں",
+  "offerSent": "پیشکش بھیج دی گئی",
+  "acceptOffer": "قبول کریں",
+  "offerAccepted": "پیشکش قبول ہو گئی",
+  "withdrawOffer": "واپس لیں",
+  "offerWithdrawn": "پیشکش واپس لے لی گئی",
+  "noOffers": "ابھی کوئی پیشکش نہیں۔",
+  "offerPending": "زیر غور",
+  "offerAcceptedStatus": "قبول شدہ",
+  "offerRejected": "مسترد",
+  "offerWithdrawnStatus": "واپس لی گئی",
+  "myOffers": "میری پیشکشیں",
+  "etaLabel": "ڈیلیوری تک",
+  "noMyOffers": "آپ نے ابھی تک کوئی پیشکش نہیں کی۔",
+  "surplusTitle": "فاضل خوراک",
+  "publishSurplus": "فاضل خوراک شائع کریں",
+  "myListings": "میری فہرستیں",
+  "listingProduct": "چیز",
+  "listingUnit": "اکائی",
+  "listingExpiry": "دستیاب رہے گی",
+  "listingBranchAddress": "برانچ کا پتہ (اختیاری)",
+  "foodSafeConfirm": "میں تصدیق کرتا ہوں کہ یہ خوراک کھانے کے لیے محفوظ ہے",
+  "listingPublished": "فاضل خوراک شائع ہو گئی",
+  "listingEmpty": "فی الحال کوئی فاضل خوراک درج نہیں۔",
+  "takeDown": "ہٹا دیں",
+  "listingTakenDown": "فہرست ہٹا دی گئی",
+  "listingInactive": "دستیاب نہیں",
+  "expiresIn": "{time} میں ختم",
+  "@expiresIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "expiredLabel": "میعاد ختم",
+  "listedBy": "{provider} کی طرف سے",
+  "@listedBy": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursShort": "{hours} گھنٹے",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "providerOverview": "آپ کی سرگرمی",
+  "activeListings": "فعال فہرستیں",
+  "pendingOffers": "زیر غور پیشکشیں",
+  "acceptedOffers": "قبول شدہ پیشکشیں",
+  "setBranchFirst": "فاضل خوراک شائع کرنے سے پہلے ڈیش بورڈ پر اپنی برانچ کی جگہ مقرر کریں۔"
 }

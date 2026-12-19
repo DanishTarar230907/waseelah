@@ -21,7 +21,7 @@ begin
 end $$;
 
 do $$
-declare rid uuid; oid uuid; n int; ph text;
+declare rid uuid; oid uuid; lid uuid; n int; ph text;
 begin
   -- 1. candidate creates a request (exact location private, public location coarse)
   perform pg_temp.as_user('candidate@waseelah.test');
@@ -129,6 +129,46 @@ begin
   if n < 1 then raise exception 'FAIL: nearby_providers found nobody'; end if;
   perform pg_temp.reset();
   raise notice 'PASS: locations are coarse in public, exact in private, nearby RPCs work';
+
+  -- 11. offers and surplus listings
+  perform pg_temp.as_user('business@waseelah.test');
+  perform set_provider_location(33.7190, 73.0210, 'Branch, F-6');
+  perform pg_temp.expect_fail($q$select create_surplus_listing('Bread', 10, 'loaves', now() + interval '3 hours', null, '', false)$q$, 'food_safety');
+  perform pg_temp.expect_fail($q$select create_surplus_listing('Bread', 10, 'loaves', now() - interval '1 hour', null, '', true)$q$, 'invalid_listing');
+  perform pg_temp.expect_fail($q$select create_surplus_listing('Bread', 0, 'loaves', now() + interval '3 hours', null, '', true)$q$, 'invalid_listing');
+  select id into lid from create_surplus_listing('Bread', 10, 'loaves', now() + interval '3 hours', null, 'F-6 branch', true);
+  select count(*) into n from surplus_listings_view where id = lid;
+  if n <> 1 then raise exception 'FAIL: provider cannot see own listing'; end if;
+  perform pg_temp.as_user('candidate@waseelah.test');
+  perform pg_temp.expect_fail($q$select create_surplus_listing('Bread', 1, 'x', now() + interval '3 hours', null, '', true)$q$, 'only providers');
+  perform pg_temp.as_user('donor@waseelah.test');
+  select count(*) into n from surplus_listings_view where id = lid;
+  if n <> 1 then raise exception 'FAIL: donor cannot see active listing'; end if;
+  perform pg_temp.reset();
+  raise notice 'PASS: surplus listings rules';
+
+  select id into rid from requests where title like 'Meals for 6%' and status = 'open';
+  if rid is null then raise exception 'FAIL: demo open request missing'; end if;
+  -- offer using the listing, candidate accepts, listing is taken off the shelf, only the accepted provider can dispatch
+  perform pg_temp.as_user('business@waseelah.test');
+  select id into oid from make_offer(rid, 'We can bring bread', now() + interval '2 hours', lid);
+  select count(*) into n from offers_view where id = oid and request_id = rid;
+  if n <> 1 then raise exception 'FAIL: offers_view row missing'; end if;
+  perform pg_temp.as_user('org@waseelah.test');
+  select count(*) into n from offers_view where id = oid;
+  if n <> 0 then raise exception 'FAIL: other provider can read a pending offer'; end if;
+  perform pg_temp.as_user('candidate@waseelah.test');
+  select count(*) into n from offers_view where id = oid;
+  if n <> 1 then raise exception 'FAIL: candidate cannot read offers on own request'; end if;
+  perform accept_offer(oid);
+  perform pg_temp.reset();
+  if (select is_active from surplus_listings where id = lid) then raise exception 'FAIL: listing still active after accept'; end if;
+  perform pg_temp.as_user('org@waseelah.test');
+  perform pg_temp.expect_fail(format($q$select advance_request(%L, 'out_for_delivery')$q$, rid), 'only the accepted provider');
+  perform pg_temp.as_user('business@waseelah.test');
+  perform advance_request(rid, 'out_for_delivery');
+  perform pg_temp.reset();
+  raise notice 'PASS: offer -> accept -> dispatch flow';
 
   raise notice 'PASS: all database rule checks completed';
 end $$;

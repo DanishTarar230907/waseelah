@@ -182,5 +182,78 @@
   "eventCreated": "Request created",
   "proofAttached": "Proof photo attached",
   "quantityShort": "Qty",
-  "invalidField": "Please check this field."
+  "invalidField": "Please check this field.",
+  "offersTitle": "Offers",
+  "makeOffer": "Make an offer",
+  "offerMessage": "Message (optional)",
+  "offerEta": "When can you deliver?",
+  "offerEtaNone": "No time given",
+  "inHours": "In {hours} h",
+  "@inHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "tomorrow": "Tomorrow",
+  "offerFromListing": "From my surplus listing",
+  "offerNoListing": "None",
+  "sendOffer": "Send offer",
+  "offerSent": "Offer sent",
+  "acceptOffer": "Accept",
+  "offerAccepted": "Offer accepted",
+  "withdrawOffer": "Withdraw",
+  "offerWithdrawn": "Offer withdrawn",
+  "noOffers": "No offers yet.",
+  "offerPending": "Pending",
+  "offerAcceptedStatus": "Accepted",
+  "offerRejected": "Rejected",
+  "offerWithdrawnStatus": "Withdrawn",
+  "myOffers": "My offers",
+  "etaLabel": "Delivery by",
+  "noMyOffers": "You have not made any offers yet.",
+  "surplusTitle": "Surplus food",
+  "publishSurplus": "Publish surplus",
+  "myListings": "My listings",
+  "listingProduct": "Product",
+  "listingUnit": "Unit",
+  "listingExpiry": "Available for",
+  "listingBranchAddress": "Branch address (optional)",
+  "foodSafeConfirm": "I confirm this food is safe to eat",
+  "listingPublished": "Surplus published",
+  "listingEmpty": "No surplus food is listed right now.",
+  "takeDown": "Take down",
+  "listingTakenDown": "Listing taken down",
+  "listingInactive": "Not available",
+  "expiresIn": "Expires in {time}",
+  "@expiresIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "expiredLabel": "Expired",
+  "listedBy": "Listed by {provider}",
+  "@listedBy": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "providerOverview": "Your activity",
+  "activeListings": "Active listings",
+  "pendingOffers": "Pending offers",
+  "acceptedOffers": "Accepted offers",
+  "setBranchFirst": "Set your branch location on the dashboard before publishing surplus."
 }

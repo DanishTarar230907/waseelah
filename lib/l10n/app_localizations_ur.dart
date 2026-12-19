@@ -454,4 +454,149 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get invalidField => 'براہ کرم یہ خانہ چیک کریں۔';
+
+  @override
+  String get offersTitle => 'پیشکشیں';
+
+  @override
+  String get makeOffer => 'پیشکش کریں';
+
+  @override
+  String get offerMessage => 'پیغام (اختیاری)';
+
+  @override
+  String get offerEta => 'آپ کب پہنچا سکتے ہیں؟';
+
+  @override
+  String get offerEtaNone => 'وقت نہیں بتایا';
+
+  @override
+  String inHours(int hours) {
+    return '$hours گھنٹے میں';
+  }
+
+  @override
+  String get tomorrow => 'کل';
+
+  @override
+  String get offerFromListing => 'میری فاضل خوراک کی فہرست سے';
+
+  @override
+  String get offerNoListing => 'کوئی نہیں';
+
+  @override
+  String get sendOffer => 'پیشکش بھیجیں';
+
+  @override
+  String get offerSent => 'پیشکش بھیج دی گئی';
+
+  @override
+  String get acceptOffer => 'قبول کریں';
+
+  @override
+  String get offerAccepted => 'پیشکش قبول ہو گئی';
+
+  @override
+  String get withdrawOffer => 'واپس لیں';
+
+  @override
+  String get offerWithdrawn => 'پیشکش واپس لے لی گئی';
+
+  @override
+  String get noOffers => 'ابھی کوئی پیشکش نہیں۔';
+
+  @override
+  String get offerPending => 'زیر غور';
+
+  @override
+  String get offerAcceptedStatus => 'قبول شدہ';
+
+  @override
+  String get offerRejected => 'مسترد';
+
+  @override
+  String get offerWithdrawnStatus => 'واپس لی گئی';
+
+  @override
+  String get myOffers => 'میری پیشکشیں';
+
+  @override
+  String get etaLabel => 'ڈیلیوری تک';
+
+  @override
+  String get noMyOffers => 'آپ نے ابھی تک کوئی پیشکش نہیں کی۔';
+
+  @override
+  String get surplusTitle => 'فاضل خوراک';
+
+  @override
+  String get publishSurplus => 'فاضل خوراک شائع کریں';
+
+  @override
+  String get myListings => 'میری فہرستیں';
+
+  @override
+  String get listingProduct => 'چیز';
+
+  @override
+  String get listingUnit => 'اکائی';
+
+  @override
+  String get listingExpiry => 'دستیاب رہے گی';
+
+  @override
+  String get listingBranchAddress => 'برانچ کا پتہ (اختیاری)';
+
+  @override
+  String get foodSafeConfirm =>
+      'میں تصدیق کرتا ہوں کہ یہ خوراک کھانے کے لیے محفوظ ہے';
+
+  @override
+  String get listingPublished => 'فاضل خوراک شائع ہو گئی';
+
+  @override
+  String get listingEmpty => 'فی الحال کوئی فاضل خوراک درج نہیں۔';
+
+  @override
+  String get takeDown => 'ہٹا دیں';
+
+  @override
+  String get listingTakenDown => 'فہرست ہٹا دی گئی';
+
+  @override
+  String get listingInactive => 'دستیاب نہیں';
+
+  @override
+  String expiresIn(String time) {
+    return '$time میں ختم';
+  }
+
+  @override
+  String get expiredLabel => 'میعاد ختم';
+
+  @override
+  String listedBy(String provider) {
+    return '$provider کی طرف سے';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours گھنٹے';
+  }
+
+  @override
+  String get providerOverview => 'آپ کی سرگرمی';
+
+  @override
+  String get activeListings => 'فعال فہرستیں';
+
+  @override
+  String get pendingOffers => 'زیر غور پیشکشیں';
+
+  @override
+  String get acceptedOffers => 'قبول شدہ پیشکشیں';
+
+  @override
+  String get setBranchFirst =>
+      'فاضل خوراک شائع کرنے سے پہلے ڈیش بورڈ پر اپنی برانچ کی جگہ مقرر کریں۔';
 }

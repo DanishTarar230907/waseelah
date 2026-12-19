@@ -453,4 +453,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidField => 'Please check this field.';
+
+  @override
+  String get offersTitle => 'Offers';
+
+  @override
+  String get makeOffer => 'Make an offer';
+
+  @override
+  String get offerMessage => 'Message (optional)';
+
+  @override
+  String get offerEta => 'When can you deliver?';
+
+  @override
+  String get offerEtaNone => 'No time given';
+
+  @override
+  String inHours(int hours) {
+    return 'In $hours h';
+  }
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get offerFromListing => 'From my surplus listing';
+
+  @override
+  String get offerNoListing => 'None';
+
+  @override
+  String get sendOffer => 'Send offer';
+
+  @override
+  String get offerSent => 'Offer sent';
+
+  @override
+  String get acceptOffer => 'Accept';
+
+  @override
+  String get offerAccepted => 'Offer accepted';
+
+  @override
+  String get withdrawOffer => 'Withdraw';
+
+  @override
+  String get offerWithdrawn => 'Offer withdrawn';
+
+  @override
+  String get noOffers => 'No offers yet.';
+
+  @override
+  String get offerPending => 'Pending';
+
+  @override
+  String get offerAcceptedStatus => 'Accepted';
+
+  @override
+  String get offerRejected => 'Rejected';
+
+  @override
+  String get offerWithdrawnStatus => 'Withdrawn';
+
+  @override
+  String get myOffers => 'My offers';
+
+  @override
+  String get etaLabel => 'Delivery by';
+
+  @override
+  String get noMyOffers => 'You have not made any offers yet.';
+
+  @override
+  String get surplusTitle => 'Surplus food';
+
+  @override
+  String get publishSurplus => 'Publish surplus';
+
+  @override
+  String get myListings => 'My listings';
+
+  @override
+  String get listingProduct => 'Product';
+
+  @override
+  String get listingUnit => 'Unit';
+
+  @override
+  String get listingExpiry => 'Available for';
+
+  @override
+  String get listingBranchAddress => 'Branch address (optional)';
+
+  @override
+  String get foodSafeConfirm => 'I confirm this food is safe to eat';
+
+  @override
+  String get listingPublished => 'Surplus published';
+
+  @override
+  String get listingEmpty => 'No surplus food is listed right now.';
+
+  @override
+  String get takeDown => 'Take down';
+
+  @override
+  String get listingTakenDown => 'Listing taken down';
+
+  @override
+  String get listingInactive => 'Not available';
+
+  @override
+  String expiresIn(String time) {
+    return 'Expires in $time';
+  }
+
+  @override
+  String get expiredLabel => 'Expired';
+
+  @override
+  String listedBy(String provider) {
+    return 'Listed by $provider';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get providerOverview => 'Your activity';
+
+  @override
+  String get activeListings => 'Active listings';
+
+  @override
+  String get pendingOffers => 'Pending offers';
+
+  @override
+  String get acceptedOffers => 'Accepted offers';
+
+  @override
+  String get setBranchFirst =>
+      'Set your branch location on the dashboard before publishing surplus.';
 }

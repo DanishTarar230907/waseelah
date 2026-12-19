@@ -14,6 +14,9 @@ import '../../features/map_location/presentation/providers/location_providers.da
 import '../../features/requests/presentation/pages/create_request_page.dart';
 import '../../features/requests/presentation/pages/request_detail_page.dart';
 import '../../features/requests/presentation/pages/requests_feed_page.dart';
+import '../../features/offers/presentation/pages/my_offers_page.dart';
+import '../../features/surplus_listings/presentation/pages/create_listing_page.dart';
+import '../../features/surplus_listings/presentation/pages/surplus_feed_page.dart';
 import 'dashboard_builder.dart';
 import 'route_guard.dart';
 
@@ -64,6 +67,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: 'new', builder: (_, _) => const CreateRequestPage()),
           GoRoute(path: 'mine', builder: (_, _) => const RequestsFeedPage(mine: true)),
           GoRoute(path: ':id', builder: (_, state) => RequestDetailPage(requestId: state.pathParameters['id']!)),
+        ],
+      ),
+      GoRoute(path: '/offers', builder: (_, _) => const MyOffersPage()),
+      GoRoute(
+        path: '/surplus',
+        builder: (_, _) => const SurplusFeedPage(),
+        routes: [
+          GoRoute(path: 'new', builder: (_, _) => const CreateListingPage()),
+          GoRoute(path: 'mine', builder: (_, _) => const SurplusFeedPage(mine: true)),
         ],
       ),
       for (final role in UserRole.values) GoRoute(path: role.homeRoute, builder: (_, _) => dashboard()),

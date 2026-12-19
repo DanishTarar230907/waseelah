@@ -943,6 +943,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please check this field.'**
   String get invalidField;
+
+  /// No description provided for @offersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get offersTitle;
+
+  /// No description provided for @makeOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Make an offer'**
+  String get makeOffer;
+
+  /// No description provided for @offerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get offerMessage;
+
+  /// No description provided for @offerEta.
+  ///
+  /// In en, this message translates to:
+  /// **'When can you deliver?'**
+  String get offerEta;
+
+  /// No description provided for @offerEtaNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No time given'**
+  String get offerEtaNone;
+
+  /// No description provided for @inHours.
+  ///
+  /// In en, this message translates to:
+  /// **'In {hours} h'**
+  String inHours(int hours);
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @offerFromListing.
+  ///
+  /// In en, this message translates to:
+  /// **'From my surplus listing'**
+  String get offerFromListing;
+
+  /// No description provided for @offerNoListing.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get offerNoListing;
+
+  /// No description provided for @sendOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send offer'**
+  String get sendOffer;
+
+  /// No description provided for @offerSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer sent'**
+  String get offerSent;
+
+  /// No description provided for @acceptOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptOffer;
+
+  /// No description provided for @offerAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer accepted'**
+  String get offerAccepted;
+
+  /// No description provided for @withdrawOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get withdrawOffer;
+
+  /// No description provided for @offerWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer withdrawn'**
+  String get offerWithdrawn;
+
+  /// No description provided for @noOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers yet.'**
+  String get noOffers;
+
+  /// No description provided for @offerPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get offerPending;
+
+  /// No description provided for @offerAcceptedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get offerAcceptedStatus;
+
+  /// No description provided for @offerRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get offerRejected;
+
+  /// No description provided for @offerWithdrawnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get offerWithdrawnStatus;
+
+  /// No description provided for @myOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'My offers'**
+  String get myOffers;
+
+  /// No description provided for @etaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery by'**
+  String get etaLabel;
+
+  /// No description provided for @noMyOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not made any offers yet.'**
+  String get noMyOffers;
+
+  /// No description provided for @surplusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Surplus food'**
+  String get surplusTitle;
+
+  /// No description provided for @publishSurplus.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish surplus'**
+  String get publishSurplus;
+
+  /// No description provided for @myListings.
+  ///
+  /// In en, this message translates to:
+  /// **'My listings'**
+  String get myListings;
+
+  /// No description provided for @listingProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get listingProduct;
+
+  /// No description provided for @listingUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get listingUnit;
+
+  /// No description provided for @listingExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Available for'**
+  String get listingExpiry;
+
+  /// No description provided for @listingBranchAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch address (optional)'**
+  String get listingBranchAddress;
+
+  /// No description provided for @foodSafeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm this food is safe to eat'**
+  String get foodSafeConfirm;
+
+  /// No description provided for @listingPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Surplus published'**
+  String get listingPublished;
+
+  /// No description provided for @listingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No surplus food is listed right now.'**
+  String get listingEmpty;
+
+  /// No description provided for @takeDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Take down'**
+  String get takeDown;
+
+  /// No description provided for @listingTakenDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing taken down'**
+  String get listingTakenDown;
+
+  /// No description provided for @listingInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get listingInactive;
+
+  /// No description provided for @expiresIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {time}'**
+  String expiresIn(String time);
+
+  /// No description provided for @expiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get expiredLabel;
+
+  /// No description provided for @listedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed by {provider}'**
+  String listedBy(String provider);
+
+  /// No description provided for @hoursShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String hoursShort(int hours);
+
+  /// No description provided for @providerOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your activity'**
+  String get providerOverview;
+
+  /// No description provided for @activeListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Active listings'**
+  String get activeListings;
+
+  /// No description provided for @pendingOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending offers'**
+  String get pendingOffers;
+
+  /// No description provided for @acceptedOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted offers'**
+  String get acceptedOffers;
+
+  /// No description provided for @setBranchFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your branch location on the dashboard before publishing surplus.'**
+  String get setBranchFirst;
 }
 
 class _AppLocalizationsDelegate
