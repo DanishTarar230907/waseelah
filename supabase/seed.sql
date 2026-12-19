@@ -13,7 +13,7 @@ on conflict (code) do nothing;
 
 -- ---------------------------------------------------------------- demo users
 drop table if exists _demo;
-create temporary table _demo (email text, full_name text, role text, sector text, org_name text, provider_type text, phone text, lat float8, lng float8);
+create table _demo (email text, full_name text, role text, sector text, org_name text, provider_type text, phone text, lat float8, lng float8);
 insert into _demo values
   ('admin@waseelah.test',     'Admin Aisha',          'admin',        null,  null,                    null,           '+92 300 0000001', null,    null),
   ('donor@waseelah.test',     'Donor Daniyal',        'donor',        'F-7', null,                    null,           '+92 300 0000002', null,    null),

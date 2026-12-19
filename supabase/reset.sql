@@ -13,6 +13,7 @@ end $$;
 
 -- 2. views, then tables (policies, indexes, triggers go with them)
 drop view if exists surplus_listings_view, candidate_directory, requests_feed, sectors_geo cascade;
+drop table if exists _demo;
 drop table if exists reports, device_tokens, notifications, donation_offers, delivery_events, offers,
   surplus_listings, request_private, requests, provider_profiles, candidate_profiles, private_contacts,
   profiles, sectors cascade;
