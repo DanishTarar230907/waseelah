@@ -1,0 +1,112 @@
+-- Smoke tests for RLS and the atomic business rules. Run after migrations + seed (see docs/ARCHITECTURE.md).
+-- Each check prints "PASS: ..." or raises. Uses SET LOCAL role/claims to impersonate Supabase users.
+\set ON_ERROR_STOP on
+create or replace function pg_temp.uid_of(p_email text) returns uuid language sql security definer as $$ select id from auth.users where email = p_email $$;
+create or replace function pg_temp.as_user(p_email text) returns void language plpgsql as $$
+declare uid uuid;
+begin
+  uid := pg_temp.uid_of(p_email);
+  perform set_config('request.jwt.claim.sub', uid::text, false);
+  execute 'set role authenticated';
+end $$;
+create or replace function pg_temp.reset() returns void language plpgsql as $$
+begin execute 'reset role'; perform set_config('request.jwt.claim.sub', '', false); end $$;
+create or replace function pg_temp.expect_fail(p_sql text, p_contains text) returns void language plpgsql as $$
+begin
+  begin execute p_sql; exception when others then
+    if sqlerrm like '%' || p_contains || '%' then raise notice 'PASS: rejected (%)', p_contains; return; end if;
+    raise exception 'FAIL: wrong error for [%]: %', p_sql, sqlerrm;
+  end;
+  raise exception 'FAIL: expected failure [%] containing %', p_sql, p_contains;
+end $$;
+
+do $$
+declare rid uuid; oid uuid; n int; ph text;
+begin
+  -- 1. candidate creates a request (exact location private, public location coarse)
+  perform pg_temp.as_user('candidate@waseelah.test');
+  select id into rid from create_request('food', 'Test meals', 5, 'n', 'normal', 33.72151, 73.05599, 'Gate 1', null);
+  perform pg_temp.reset();
+  if (select count(*) from request_private where request_id = rid) <> 1 then raise exception 'FAIL: private row missing'; end if;
+  raise notice 'PASS: candidate created request %', rid;
+
+  -- 2. donor cannot read the exact location, nor phone numbers of candidates
+  perform pg_temp.as_user('donor@waseelah.test');
+  select count(*) into n from request_private where request_id = rid;
+  if n <> 0 then raise exception 'FAIL: donor can read request_private'; end if;
+  select count(*) into n from private_contacts where user_id = pg_temp.uid_of('candidate@waseelah.test');
+  if n <> 0 then raise exception 'FAIL: donor can read candidate phone'; end if;
+  select count(*) into n from requests where id = rid;  -- but the public feed is visible
+  if n <> 1 then raise exception 'FAIL: donor cannot see public feed'; end if;
+  raise notice 'PASS: donor sees feed but no private data';
+
+  -- 3. nobody can promote themselves or write requests directly
+  perform pg_temp.expect_fail($q$update profiles set role = 'admin' where id = auth.uid()$q$, 'permission denied');
+  perform pg_temp.expect_fail($q$update profiles set verification = 'approved' where id = auth.uid()$q$, 'permission denied');
+  perform pg_temp.expect_fail($q$insert into requests (candidate_id, sector_id, type, title, quantity, location) select auth.uid(), id, 'food', 'x', 1, centre from sectors limit 1$q$, 'row-level security');
+  perform pg_temp.expect_fail($q$select create_request('food','x',1,'','normal',33.7,73.0,'',null)$q$, 'only candidates');
+  perform pg_temp.reset();
+
+  -- 4. provider offers: request becomes offered; donor cannot offer; candidate accepts; wrong actors rejected
+  perform pg_temp.as_user('donor@waseelah.test');
+  perform pg_temp.expect_fail(format($q$select make_offer(%L, 'hi')$q$, rid), 'only providers');
+  perform pg_temp.as_user('org@waseelah.test');
+  select id into oid from make_offer(rid, 'We will deliver');
+  perform pg_temp.reset();
+  if (select status from requests where id = rid) <> 'offered' then raise exception 'FAIL: expected offered'; end if;
+  perform pg_temp.as_user('org@waseelah.test');
+  perform pg_temp.expect_fail(format($q$select accept_offer(%L)$q$, oid), 'only the requesting candidate');
+  perform pg_temp.expect_fail(format($q$select advance_request(%L, 'distributed', 'p.jpg')$q$, rid), 'only the requesting candidate');
+  perform pg_temp.as_user('candidate@waseelah.test');
+  perform accept_offer(oid);
+  perform pg_temp.reset();
+  if (select status from requests where id = rid) <> 'accepted' then raise exception 'FAIL: expected accepted'; end if;
+  raise notice 'PASS: offer + accept';
+
+  -- 5. after acceptance the provider (and only them) may see the exact location and the candidate phone
+  perform pg_temp.as_user('org@waseelah.test');
+  select count(*) into n from request_private where request_id = rid;
+  if n <> 1 then raise exception 'FAIL: accepted provider cannot see address'; end if;
+  select count(*) into n from private_contacts where user_id = pg_temp.uid_of('candidate@waseelah.test');
+  if n <> 1 then raise exception 'FAIL: accepted provider cannot see candidate phone'; end if;
+  perform pg_temp.as_user('business@waseelah.test');
+  select count(*) into n from request_private where request_id = rid;
+  if n <> 0 then raise exception 'FAIL: unrelated provider sees address'; end if;
+  raise notice 'PASS: contacts revealed only to the accepted counterpart';
+
+  -- 6. lifecycle: invalid jumps are rejected, proof is mandatory
+  perform pg_temp.as_user('candidate@waseelah.test');
+  perform pg_temp.expect_fail(format($q$select advance_request(%L, 'received')$q$, rid), 'invalid_transition');
+  perform pg_temp.as_user('org@waseelah.test');
+  perform advance_request(rid, 'out_for_delivery');
+  perform pg_temp.as_user('candidate@waseelah.test');
+  perform advance_request(rid, 'received');
+  perform pg_temp.expect_fail(format($q$select advance_request(%L, 'distributed')$q$, rid), 'proof_required');
+  perform advance_request(rid, 'distributed', 'cand/proof.jpg');
+  perform advance_request(rid, 'closed');
+  perform pg_temp.expect_fail(format($q$select advance_request(%L, 'cancelled')$q$, rid), 'invalid_transition');
+  perform pg_temp.reset();
+  select count(*) into n from delivery_events where request_id = rid;
+  if n <> 7 then raise exception 'FAIL: expected 7 timeline events, got %', n; end if;
+  raise notice 'PASS: full lifecycle, proof required, terminal state, % timeline events', n;
+
+  -- 7. rate limit: 5 requests per 24h (one already created + seed ones count)
+  perform pg_temp.as_user('candidate@waseelah.test');
+  perform pg_temp.expect_fail($q$select create_request('food','a',1,'','normal',33.72,73.05,'',null); select create_request('food','b',1,'','normal',33.72,73.05,'',null); select create_request('food','c',1,'','normal',33.72,73.05,'',null); select create_request('food','d',1,'','normal',33.72,73.05,'',null);$q$, 'rate_limited');
+  perform pg_temp.reset();
+
+  -- 8. unverified providers cannot respond
+  update profiles set verification = 'pending' where id = (select id from auth.users where email = 'business@waseelah.test');
+  perform pg_temp.as_user('business@waseelah.test');
+  perform pg_temp.expect_fail($q$select make_offer((select id from requests where status = 'open' limit 1), 'x')$q$, 'not_verified');
+  perform pg_temp.reset();
+  update profiles set verification = 'approved' where id = (select id from auth.users where email = 'business@waseelah.test');
+
+  -- 9. admin-only functions
+  perform pg_temp.as_user('donor@waseelah.test');
+  perform pg_temp.expect_fail($q$select admin_stats()$q$, 'forbidden');
+  perform pg_temp.as_user('admin@waseelah.test');
+  perform admin_stats();
+  perform pg_temp.reset();
+  raise notice 'PASS: all database rule checks completed';
+end $$;

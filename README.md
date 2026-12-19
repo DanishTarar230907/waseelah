@@ -1,0 +1,32 @@
+# Waseelah (وسیلہ)
+
+Connects surplus food, clothes and ration to street-level people in need across Islamabad, through volunteer **candidates** organised by **sector** (F-7, G-9, I-8 ...). Providers (NGOs, soup kitchens, bakeries, marts, hotels) answer candidates' requests; donors can offer directly to a candidate; admins verify everyone who acts on behalf of others.
+
+Flutter 3.38 / Dart 3.10, Riverpod, go_router, Supabase (Auth, Postgres + PostGIS, Realtime, Storage).
+
+## Status
+See [PLAN.md](PLAN.md). Phases 0-1 are done: backend schema + RLS + business-rule functions, auth, registration with role selection, admin-approval gate, role-based routing, English/Urdu.
+
+## Setup (about 5 minutes)
+1. **Create a Supabase project** at supabase.com.
+2. In the SQL editor run, in order: `supabase/migrations/0001` ... `0006`, then `supabase/seed.sql` (adds sectors and demo accounts).
+   Realtime and storage buckets are created by the migrations; enable *Email* auth (and optionally *Phone*) under Authentication -> Providers. For quick testing turn **Confirm email** off.
+3. `copy .env.example .env` and fill `SUPABASE_URL` and `SUPABASE_ANON_KEY` (Project Settings -> API).
+4. `flutter pub get` then `flutter run` (add `-d chrome` / `-d windows` / a device id).
+
+Demo logins (password `Demo@1234`): `admin@`, `donor@`, `candidate@`, `candidate2@`, `org@`, `business@` + `waseelah.test`.
+
+## Commands
+| | |
+|---|---|
+| Analyze | `flutter analyze` |
+| Unit + widget tests | `flutter test` |
+| Database rule tests (needs Docker) | `bash supabase/tests/run.sh` |
+| Regenerate translations | `flutter gen-l10n` |
+| Release APK | `flutter build apk --release` |
+
+## Project layout
+`lib/core` (theme, router, DI composition root, Result/Failure/UseCase, shared widgets) and `lib/features/<feature>/{domain,data,presentation}`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Assumptions: [ASSUMPTIONS.md](ASSUMPTIONS.md). Ideas: [ROADMAP.md](ROADMAP.md).
+
+## Safety
+Please never photograph the faces of people in need - the app reminds users of this. Phone numbers and exact addresses stay hidden until an offer is accepted (enforced by Row Level Security).

@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/domain/entities/app_profile.dart';
+import '../../features/auth/domain/entities/user_role.dart';
+import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/pending_approval_page.dart';
+import '../../features/auth/presentation/pages/phone_login_page.dart';
+import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/auth/presentation/providers/auth_providers.dart';
+import '../../features/profile/presentation/pages/role_dashboard_page.dart';
+import 'route_guard.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  AppProfile? currentProfile() => ref.read(sessionProvider).value;
+
+  SessionStatus status() {
+    final s = ref.read(sessionProvider);
+    if (s.isLoading && !s.hasValue) return SessionStatus.loading;
+    return s.value == null ? SessionStatus.signedOut : SessionStatus.signedIn;
+  }
+
+  Widget dashboard() => Consumer(builder: (context, ref, _) {
+        final profile = ref.watch(sessionProvider).value;
+        return profile == null ? const SizedBox.shrink() : RoleDashboardPage(profile: profile);
+      });
+
+  return GoRouter(
+    initialLocation: Routes.splash,
+    refreshListenable: refresh,
+    redirect: (context, state) => resolveRedirect(status: status(), profile: currentProfile(), location: state.matchedLocation),
+    routes: [
+      GoRoute(path: Routes.splash, builder: (_, _) => const Scaffold(body: Center(child: CircularProgressIndicator()))),
+      GoRoute(path: Routes.login, builder: (_, _) => const LoginPage(), routes: [GoRoute(path: 'phone', builder: (_, _) => const PhoneLoginPage())]),
+      GoRoute(path: Routes.register, builder: (_, _) => const RegisterPage()),
+      GoRoute(
+        path: Routes.pending,
+        builder: (_, _) => Consumer(builder: (context, ref, _) {
+          final profile = ref.watch(sessionProvider).value;
+          return profile == null ? const SizedBox.shrink() : PendingApprovalPage(profile: profile);
+        }),
+      ),
+      for (final role in UserRole.values) GoRoute(path: role.homeRoute, builder: (_, _) => dashboard()),
+    ],
+  );
+});
