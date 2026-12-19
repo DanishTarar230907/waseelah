@@ -9,7 +9,7 @@ presentation (widgets, Riverpod notifiers, go_router)  ->  domain (entities, rep
 data (DTO models, Supabase data sources, repository implementations) ----+      (dependencies point inward only)
 core/di/composition_root.dart is the single place where interfaces are bound to Supabase classes.
 ```
-Full detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Full detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). **Handover and remaining work: [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md).**
 
 ## Phase checklist
 - [x] **Phase 0** - project, packages, folder structure, theme, DI container, UseCase / Failure / Result, `.env` config, README, SQL migrations + RLS + seed (database rules smoke-tested on PostGIS: `bash supabase/tests/run.sh`)
