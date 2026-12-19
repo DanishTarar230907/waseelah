@@ -183,4 +183,102 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get setupBody =>
       'اپنا Supabase URL اور anon key فائل .env میں ڈالیں (دیکھیں .env.example)، پھر ایپ دوبارہ چلائیں۔';
+
+  @override
+  String get nearbyTitle => 'آپ کے قریب';
+
+  @override
+  String get useMyLocation => 'میری لوکیشن استعمال کریں';
+
+  @override
+  String get locationFromGps => 'آپ کی جی پی ایس لوکیشن استعمال ہو رہی ہے';
+
+  @override
+  String get locationFromSector => 'آپ کے سیکٹر کا مرکز دکھایا جا رہا ہے';
+
+  @override
+  String get locationDefault => 'وسطی اسلام آباد دکھایا جا رہا ہے';
+
+  @override
+  String get radiusLabel => 'تلاش کا دائرہ';
+
+  @override
+  String get tabCandidates => 'امیدوار';
+
+  @override
+  String get tabRequests => 'درخواستیں';
+
+  @override
+  String get tabProviders => 'فراہم کنندگان';
+
+  @override
+  String get searchHint => 'نام یا عنوان سے تلاش کریں';
+
+  @override
+  String get noOneNearby => 'اس فاصلے میں کچھ نہیں ملا۔ بڑا دائرہ آزمائیں۔';
+
+  @override
+  String useThisSector(String sector) {
+    return '$sector استعمال کریں';
+  }
+
+  @override
+  String get setMySpot => 'میری جگہ مقرر کریں';
+
+  @override
+  String get setMySpotHint =>
+      'وہ جگہ نشان زد کریں جہاں آپ مل سکتے ہیں تاکہ قریبی لوگ آپ کو ڈھونڈ سکیں۔ آپ کا درست پتہ پیشکش قبول ہونے تک پوشیدہ رہتا ہے۔';
+
+  @override
+  String get tapMapToPlace => 'پن لگانے کے لیے نقشے پر ٹیپ کریں';
+
+  @override
+  String get addressLabel => 'مکان / گلی (پوشیدہ)';
+
+  @override
+  String get saveLocation => 'لوکیشن محفوظ کریں';
+
+  @override
+  String get locationSaved => 'لوکیشن محفوظ ہو گئی';
+
+  @override
+  String get legendCandidate => 'امیدوار';
+
+  @override
+  String get legendRequest => 'درخواست';
+
+  @override
+  String get legendProvider => 'فراہم کنندہ';
+
+  @override
+  String get quantityLabel => 'مقدار';
+
+  @override
+  String get statusLabel => 'حالت';
+
+  @override
+  String get urgencyLabel => 'فوری ضرورت';
+
+  @override
+  String get sectorLabel => 'سیکٹر';
+
+  @override
+  String sectorSuggestion(String sector) {
+    return 'آپ شاید $sector میں ہیں۔';
+  }
+
+  @override
+  String sectorSaved(String sector) {
+    return 'گھر کا سیکٹر محفوظ: $sector';
+  }
+
+  @override
+  String kmValue(String km) {
+    return '$km کلومیٹر';
+  }
+
+  @override
+  String distanceAway(String distance) {
+    return '$distance دور';
+  }
 }

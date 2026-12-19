@@ -45,7 +45,13 @@
   "checkAgain": "دوبارہ دیکھیں",
   "verified": "تصدیق شدہ",
   "welcome": "خوش آمدید، {name}",
-  "@welcome": { "placeholders": { "name": { "type": "String" } } },
+  "@welcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "retry": "دوبارہ کوشش کریں",
   "loading": "لوڈ ہو رہا ہے...",
   "emptyList": "ابھی یہاں کچھ نہیں ہے۔",
@@ -55,5 +61,69 @@
   "language": "English",
   "dignityReminder": "براہِ کرم ضرورت مند افراد کے چہروں کی تصویر کبھی نہ لیں۔ ان کی عزت کا خیال رکھیں۔",
   "setupTitle": "سیٹ اپ درکار ہے",
-  "setupBody": "اپنا Supabase URL اور anon key فائل .env میں ڈالیں (دیکھیں .env.example)، پھر ایپ دوبارہ چلائیں۔"
+  "setupBody": "اپنا Supabase URL اور anon key فائل .env میں ڈالیں (دیکھیں .env.example)، پھر ایپ دوبارہ چلائیں۔",
+  "nearbyTitle": "آپ کے قریب",
+  "useMyLocation": "میری لوکیشن استعمال کریں",
+  "locationFromGps": "آپ کی جی پی ایس لوکیشن استعمال ہو رہی ہے",
+  "locationFromSector": "آپ کے سیکٹر کا مرکز دکھایا جا رہا ہے",
+  "locationDefault": "وسطی اسلام آباد دکھایا جا رہا ہے",
+  "radiusLabel": "تلاش کا دائرہ",
+  "tabCandidates": "امیدوار",
+  "tabRequests": "درخواستیں",
+  "tabProviders": "فراہم کنندگان",
+  "searchHint": "نام یا عنوان سے تلاش کریں",
+  "noOneNearby": "اس فاصلے میں کچھ نہیں ملا۔ بڑا دائرہ آزمائیں۔",
+  "useThisSector": "{sector} استعمال کریں",
+  "setMySpot": "میری جگہ مقرر کریں",
+  "setMySpotHint": "وہ جگہ نشان زد کریں جہاں آپ مل سکتے ہیں تاکہ قریبی لوگ آپ کو ڈھونڈ سکیں۔ آپ کا درست پتہ پیشکش قبول ہونے تک پوشیدہ رہتا ہے۔",
+  "tapMapToPlace": "پن لگانے کے لیے نقشے پر ٹیپ کریں",
+  "addressLabel": "مکان / گلی (پوشیدہ)",
+  "saveLocation": "لوکیشن محفوظ کریں",
+  "locationSaved": "لوکیشن محفوظ ہو گئی",
+  "legendCandidate": "امیدوار",
+  "legendRequest": "درخواست",
+  "legendProvider": "فراہم کنندہ",
+  "quantityLabel": "مقدار",
+  "statusLabel": "حالت",
+  "urgencyLabel": "فوری ضرورت",
+  "sectorLabel": "سیکٹر",
+  "sectorSuggestion": "آپ شاید {sector} میں ہیں۔",
+  "@sectorSuggestion": {
+    "placeholders": {
+      "sector": {
+        "type": "String"
+      }
+    }
+  },
+  "sectorSaved": "گھر کا سیکٹر محفوظ: {sector}",
+  "@sectorSaved": {
+    "placeholders": {
+      "sector": {
+        "type": "String"
+      }
+    }
+  },
+  "kmValue": "{km} کلومیٹر",
+  "@kmValue": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceAway": "{distance} دور",
+  "@distanceAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "@useThisSector": {
+    "placeholders": {
+      "sector": {
+        "type": "String"
+      }
+    }
+  }
 }

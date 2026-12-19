@@ -45,7 +45,13 @@
   "checkAgain": "Check again",
   "verified": "Verified",
   "welcome": "Welcome, {name}",
-  "@welcome": { "placeholders": { "name": { "type": "String" } } },
+  "@welcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "retry": "Try again",
   "loading": "Loading...",
   "emptyList": "Nothing here yet.",
@@ -55,5 +61,69 @@
   "language": "اردو",
   "dignityReminder": "Please never photograph the faces of people in need. Protect their dignity.",
   "setupTitle": "Setup needed",
-  "setupBody": "Add your Supabase URL and anon key to the .env file (see .env.example), then restart the app."
+  "setupBody": "Add your Supabase URL and anon key to the .env file (see .env.example), then restart the app.",
+  "nearbyTitle": "Near you",
+  "useMyLocation": "Use my location",
+  "locationFromGps": "Using your GPS location",
+  "locationFromSector": "Showing the centre of your sector",
+  "locationDefault": "Showing central Islamabad",
+  "radiusLabel": "Search radius",
+  "tabCandidates": "Candidates",
+  "tabRequests": "Requests",
+  "tabProviders": "Providers",
+  "searchHint": "Search by name or title",
+  "noOneNearby": "Nothing found within this distance. Try a larger radius.",
+  "useThisSector": "Use {sector}",
+  "setMySpot": "Set my spot",
+  "setMySpotHint": "Pin where you can be reached so people nearby can find you. Your exact address stays private until an offer is accepted.",
+  "tapMapToPlace": "Tap the map to place your pin",
+  "addressLabel": "House / street (private)",
+  "saveLocation": "Save location",
+  "locationSaved": "Location saved",
+  "legendCandidate": "Candidate",
+  "legendRequest": "Request",
+  "legendProvider": "Provider",
+  "quantityLabel": "Quantity",
+  "statusLabel": "Status",
+  "urgencyLabel": "Urgency",
+  "sectorLabel": "Sector",
+  "sectorSuggestion": "You seem to be in {sector}.",
+  "@sectorSuggestion": {
+    "placeholders": {
+      "sector": {
+        "type": "String"
+      }
+    }
+  },
+  "sectorSaved": "Home sector saved: {sector}",
+  "@sectorSaved": {
+    "placeholders": {
+      "sector": {
+        "type": "String"
+      }
+    }
+  },
+  "kmValue": "{km} km",
+  "@kmValue": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceAway": "{distance} away",
+  "@distanceAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "@useThisSector": {
+    "placeholders": {
+      "sector": {
+        "type": "String"
+      }
+    }
+  }
 }

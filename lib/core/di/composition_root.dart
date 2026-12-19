@@ -6,10 +6,28 @@ import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repositories.dart';
 import '../../features/auth/domain/usecases/auth_usecases.dart';
+import '../../features/candidates/data/datasources/candidate_remote_data_source.dart';
+import '../../features/candidates/data/repositories/candidate_repository_impl.dart';
+import '../../features/candidates/domain/repositories/candidate_repository.dart';
+import '../../features/candidates/domain/usecases/candidate_usecases.dart';
+import '../../features/map_location/data/geolocator_location_service.dart';
+import '../../features/map_location/domain/repositories/location_service.dart';
+import '../../features/map_location/domain/usecases/map_usecases.dart';
+import '../../features/map_location/presentation/flutter_map_service.dart';
+import '../../features/map_location/presentation/map_service.dart';
+import '../../features/profile/data/datasources/profile_remote_data_sources.dart';
+import '../../features/profile/data/repositories/profile_repository_impls.dart';
+import '../../features/profile/domain/repositories/profile_repositories.dart';
+import '../../features/profile/domain/usecases/profile_usecases.dart';
+import '../../features/requests/data/datasources/request_remote_data_source.dart';
+import '../../features/requests/data/repositories/request_repository_impl.dart';
+import '../../features/requests/domain/repositories/request_repository.dart';
+import '../../features/requests/domain/usecases/get_nearby_requests.dart';
 import '../../features/sectors/data/datasources/sector_data_sources.dart';
 import '../../features/sectors/data/repositories/sector_repository_impl.dart';
 import '../../features/sectors/domain/repositories/sector_repository.dart';
 import '../../features/sectors/domain/usecases/get_sectors.dart';
+import '../../features/sectors/domain/usecases/suggest_sector.dart';
 
 /// COMPOSITION ROOT: the only file that binds interfaces to concrete (Supabase / SharedPreferences) classes.
 /// Presentation and domain code depend on abstractions; tests override these providers with fakes.
@@ -41,3 +59,26 @@ final sectorRepositoryProvider = Provider<SectorRepository>((ref) => SectorRepos
       PrefsSectorLocalDataSource(ref.watch(sharedPreferencesProvider)),
     ));
 final getSectorsProvider = Provider((ref) => GetSectors(ref.watch(sectorRepositoryProvider)));
+final suggestSectorProvider = Provider((ref) => SuggestSector(ref.watch(sectorRepositoryProvider)));
+
+// ---- location + map -------------------------------------------------------------------------------------------------
+final locationServiceProvider = Provider<LocationService>((ref) => const GeolocatorLocationService());
+final getCurrentLocationProvider = Provider((ref) => GetCurrentLocation(ref.watch(locationServiceProvider)));
+
+/// Swap the map library here (e.g. a Google Maps implementation) without touching any page.
+final mapServiceProvider = Provider<MapService>((ref) => const FlutterMapService());
+
+// ---- candidates / requests / providers / profile --------------------------------------------------------------------
+final candidateRepositoryProvider = Provider<CandidateRepository>((ref) => CandidateRepositoryImpl(SupabaseCandidateRemoteDataSource(ref.watch(supabaseClientProvider))));
+final getNearbyCandidatesProvider = Provider((ref) => GetNearbyCandidates(ref.watch(candidateRepositoryProvider)));
+final setCandidateLocationProvider = Provider((ref) => SetCandidateLocation(ref.watch(candidateRepositoryProvider)));
+
+final requestRepositoryProvider = Provider<RequestRepository>((ref) => RequestRepositoryImpl(SupabaseRequestRemoteDataSource(ref.watch(supabaseClientProvider))));
+final getNearbyRequestsProvider = Provider((ref) => GetNearbyRequests(ref.watch(requestRepositoryProvider)));
+
+final providerRepositoryProvider = Provider<ProviderRepository>((ref) => ProviderRepositoryImpl(SupabaseProviderRemoteDataSource(ref.watch(supabaseClientProvider))));
+final getNearbyProvidersProvider = Provider((ref) => GetNearbyProviders(ref.watch(providerRepositoryProvider)));
+final setProviderLocationProvider = Provider((ref) => SetProviderLocation(ref.watch(providerRepositoryProvider)));
+
+final profileRepositoryProvider = Provider<ProfileRepository>((ref) => ProfileRepositoryImpl(SupabaseProfileRemoteDataSource(ref.watch(supabaseClientProvider))));
+final updateMySectorProvider = Provider((ref) => UpdateMySector(ref.watch(profileRepositoryProvider)));

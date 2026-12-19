@@ -108,5 +108,27 @@ begin
   perform pg_temp.as_user('admin@waseelah.test');
   perform admin_stats();
   perform pg_temp.reset();
+  -- 10. locations: published point is coarse, exact point stays private, direct writes are refused, nearby search works
+  perform pg_temp.as_user('candidate@waseelah.test');
+  perform set_candidate_location(33.72151, 73.05599, 'House 12');
+  perform pg_temp.expect_fail($q$update candidate_profiles set location = null where user_id = auth.uid()$q$, 'permission denied');
+  perform pg_temp.expect_fail($q$select set_candidate_location(95, 10, '')$q$, 'invalid_location');
+  perform pg_temp.as_user('donor@waseelah.test');
+  perform pg_temp.expect_fail($q$select set_candidate_location(33.7, 73.0, '')$q$, 'only candidates');
+  select count(*) into n from nearby_candidates(33.7215, 73.0560, 3);
+  if n < 1 then raise exception 'FAIL: nearby_candidates found nobody near F-7'; end if;
+  select count(*) into n from nearby_candidates(33.5000, 72.5000, 3);
+  if n <> 0 then raise exception 'FAIL: nearby_candidates returned far-away people'; end if;
+  perform pg_temp.reset();
+  if (select st_x(location::geometry) from candidate_profiles where user_id = pg_temp.uid_of('candidate@waseelah.test')) = 73.05599 then
+    raise exception 'FAIL: published location is not coarse';
+  end if;
+  perform pg_temp.as_user('org@waseelah.test');
+  perform set_provider_location(33.7140, 73.0390, 'Soup kitchen, F-8');
+  select count(*) into n from nearby_providers(33.7140, 73.0390, 2);
+  if n < 1 then raise exception 'FAIL: nearby_providers found nobody'; end if;
+  perform pg_temp.reset();
+  raise notice 'PASS: locations are coarse in public, exact in private, nearby RPCs work';
+
   raise notice 'PASS: all database rule checks completed';
 end $$;

@@ -182,4 +182,103 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setupBody =>
       'Add your Supabase URL and anon key to the .env file (see .env.example), then restart the app.';
+
+  @override
+  String get nearbyTitle => 'Near you';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get locationFromGps => 'Using your GPS location';
+
+  @override
+  String get locationFromSector => 'Showing the centre of your sector';
+
+  @override
+  String get locationDefault => 'Showing central Islamabad';
+
+  @override
+  String get radiusLabel => 'Search radius';
+
+  @override
+  String get tabCandidates => 'Candidates';
+
+  @override
+  String get tabRequests => 'Requests';
+
+  @override
+  String get tabProviders => 'Providers';
+
+  @override
+  String get searchHint => 'Search by name or title';
+
+  @override
+  String get noOneNearby =>
+      'Nothing found within this distance. Try a larger radius.';
+
+  @override
+  String useThisSector(String sector) {
+    return 'Use $sector';
+  }
+
+  @override
+  String get setMySpot => 'Set my spot';
+
+  @override
+  String get setMySpotHint =>
+      'Pin where you can be reached so people nearby can find you. Your exact address stays private until an offer is accepted.';
+
+  @override
+  String get tapMapToPlace => 'Tap the map to place your pin';
+
+  @override
+  String get addressLabel => 'House / street (private)';
+
+  @override
+  String get saveLocation => 'Save location';
+
+  @override
+  String get locationSaved => 'Location saved';
+
+  @override
+  String get legendCandidate => 'Candidate';
+
+  @override
+  String get legendRequest => 'Request';
+
+  @override
+  String get legendProvider => 'Provider';
+
+  @override
+  String get quantityLabel => 'Quantity';
+
+  @override
+  String get statusLabel => 'Status';
+
+  @override
+  String get urgencyLabel => 'Urgency';
+
+  @override
+  String get sectorLabel => 'Sector';
+
+  @override
+  String sectorSuggestion(String sector) {
+    return 'You seem to be in $sector.';
+  }
+
+  @override
+  String sectorSaved(String sector) {
+    return 'Home sector saved: $sector';
+  }
+
+  @override
+  String kmValue(String km) {
+    return '$km km';
+  }
+
+  @override
+  String distanceAway(String distance) {
+    return '$distance away';
+  }
 }

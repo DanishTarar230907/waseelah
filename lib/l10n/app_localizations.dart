@@ -427,6 +427,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your Supabase URL and anon key to the .env file (see .env.example), then restart the app.'**
   String get setupBody;
+
+  /// No description provided for @nearbyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get nearbyTitle;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useMyLocation;
+
+  /// No description provided for @locationFromGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Using your GPS location'**
+  String get locationFromGps;
+
+  /// No description provided for @locationFromSector.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the centre of your sector'**
+  String get locationFromSector;
+
+  /// No description provided for @locationDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing central Islamabad'**
+  String get locationDefault;
+
+  /// No description provided for @radiusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search radius'**
+  String get radiusLabel;
+
+  /// No description provided for @tabCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidates'**
+  String get tabCandidates;
+
+  /// No description provided for @tabRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get tabRequests;
+
+  /// No description provided for @tabProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'Providers'**
+  String get tabProviders;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or title'**
+  String get searchHint;
+
+  /// No description provided for @noOneNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found within this distance. Try a larger radius.'**
+  String get noOneNearby;
+
+  /// No description provided for @useThisSector.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {sector}'**
+  String useThisSector(String sector);
+
+  /// No description provided for @setMySpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Set my spot'**
+  String get setMySpot;
+
+  /// No description provided for @setMySpotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin where you can be reached so people nearby can find you. Your exact address stays private until an offer is accepted.'**
+  String get setMySpotHint;
+
+  /// No description provided for @tapMapToPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to place your pin'**
+  String get tapMapToPlace;
+
+  /// No description provided for @addressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'House / street (private)'**
+  String get addressLabel;
+
+  /// No description provided for @saveLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Save location'**
+  String get saveLocation;
+
+  /// No description provided for @locationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Location saved'**
+  String get locationSaved;
+
+  /// No description provided for @legendCandidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidate'**
+  String get legendCandidate;
+
+  /// No description provided for @legendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get legendRequest;
+
+  /// No description provided for @legendProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get legendProvider;
+
+  /// No description provided for @quantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantityLabel;
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusLabel;
+
+  /// No description provided for @urgencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgency'**
+  String get urgencyLabel;
+
+  /// No description provided for @sectorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sector'**
+  String get sectorLabel;
+
+  /// No description provided for @sectorSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be in {sector}.'**
+  String sectorSuggestion(String sector);
+
+  /// No description provided for @sectorSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Home sector saved: {sector}'**
+  String sectorSaved(String sector);
+
+  /// No description provided for @kmValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String kmValue(String km);
+
+  /// No description provided for @distanceAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} away'**
+  String distanceAway(String distance);
 }
 
 class _AppLocalizationsDelegate

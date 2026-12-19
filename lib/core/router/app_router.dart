@@ -10,6 +10,8 @@ import '../../features/auth/presentation/pages/phone_login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/providers/auth_providers.dart';
 import '../../features/profile/presentation/pages/role_dashboard_page.dart';
+import '../../features/map_location/presentation/providers/location_providers.dart';
+import 'dashboard_builder.dart';
 import 'route_guard.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -27,7 +29,14 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   Widget dashboard() => Consumer(builder: (context, ref, _) {
         final profile = ref.watch(sessionProvider).value;
-        return profile == null ? const SizedBox.shrink() : RoleDashboardPage(profile: profile);
+        return profile == null ? const SizedBox.shrink() : RoleDashboardPage(
+              profile: profile,
+              sections: dashboardSections(profile),
+              onRefresh: () async {
+                ref.invalidate(nearbyProvider);
+                await ref.read(userLocationProvider.notifier).useDeviceLocation();
+              },
+            );
       });
 
   return GoRouter(

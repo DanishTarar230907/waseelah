@@ -11,9 +11,10 @@ import '../../../auth/presentation/widgets/labels.dart';
 /// Landing screen for every role. Role-specific sections are added by later features as extra [sections]; this
 /// shell only knows about the profile, so new roles/features extend it instead of modifying it.
 class RoleDashboardPage extends ConsumerWidget {
-  const RoleDashboardPage({super.key, required this.profile, this.sections = const []});
+  const RoleDashboardPage({super.key, required this.profile, this.sections = const [], this.onRefresh});
   final AppProfile profile;
   final List<Widget> sections;
+  final Future<void> Function()? onRefresh;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,7 +27,7 @@ class RoleDashboardPage extends ConsumerWidget {
           IconButton(tooltip: l.signOut, icon: const Icon(Icons.logout), onPressed: () => ref.read(authControllerProvider.notifier).signOut()),
         ],
       ),
-      body: ListView(padding: const EdgeInsets.all(20), children: [
+      body: _Refreshable(onRefresh: onRefresh, child: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.all(20), children: [
         Card(
           child: Padding(
             padding: const EdgeInsets.all(18),
@@ -51,7 +52,15 @@ class RoleDashboardPage extends ConsumerWidget {
           const SizedBox(width: 8),
           Expanded(child: Text(l.dignityReminder, style: Theme.of(context).textTheme.bodySmall)),
         ]),
-      ]),
+      ])),
     );
   }
+}
+
+class _Refreshable extends StatelessWidget {
+  const _Refreshable({required this.onRefresh, required this.child});
+  final Future<void> Function()? onRefresh;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => onRefresh == null ? child : RefreshIndicator(onRefresh: onRefresh!, child: child);
 }

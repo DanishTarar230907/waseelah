@@ -35,6 +35,7 @@ Failure _fromPostgrest(PostgrestException e) {
   final m = e.message;
   if (m.startsWith('invalid_transition')) return InvalidTransitionFailure(_after(m));
   if (m.startsWith('proof_required')) return ValidationFailure(_after(m));
+  if (m.startsWith('invalid_location')) return ValidationFailure(_after(m));
   if (m.startsWith('rate_limited')) return ValidationFailure(_after(m));
   if (m.startsWith('not_verified')) return const PermissionFailure('Your account is waiting for admin approval.');
   if (m.startsWith('forbidden') || e.code == '42501') return PermissionFailure(m.startsWith('forbidden') ? _after(m) : 'You are not allowed to do this.');
