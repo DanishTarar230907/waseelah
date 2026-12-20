@@ -17,6 +17,11 @@ import '../../features/requests/presentation/pages/requests_feed_page.dart';
 import '../../features/offers/presentation/pages/my_offers_page.dart';
 import '../../features/surplus_listings/presentation/pages/create_listing_page.dart';
 import '../../features/surplus_listings/presentation/pages/surplus_feed_page.dart';
+import '../../features/admin/presentation/pages/reports_page.dart';
+import '../../features/admin/presentation/pages/users_page.dart';
+import '../../features/donations/presentation/pages/donations_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
+import '../../features/admin/presentation/providers/admin_providers.dart';
 import 'dashboard_builder.dart';
 import 'route_guard.dart';
 
@@ -40,7 +45,8 @@ final routerProvider = Provider<GoRouter>((ref) {
               sections: dashboardSections(profile),
               onRefresh: () async {
                 ref.invalidate(nearbyProvider);
-                await ref.read(userLocationProvider.notifier).useDeviceLocation();
+                ref.invalidate(adminStatsProvider);
+                if (profile.role != UserRole.admin) await ref.read(userLocationProvider.notifier).useDeviceLocation();
               },
             );
       });
@@ -78,6 +84,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: 'mine', builder: (_, _) => const SurplusFeedPage(mine: true)),
         ],
       ),
+      GoRoute(path: '/donations', builder: (_, _) => const DonationsPage()),
+      GoRoute(path: '/notifications', builder: (_, _) => const NotificationsPage()),
+      GoRoute(path: '/admin/verifications', builder: (_, _) => const UsersPage(pendingOnly: true)),
+      GoRoute(path: '/admin/users', builder: (_, _) => const UsersPage()),
+      GoRoute(path: '/admin/reports', builder: (_, _) => const ReportsPage()),
       for (final role in UserRole.values) GoRoute(path: role.homeRoute, builder: (_, _) => dashboard()),
     ],
   );

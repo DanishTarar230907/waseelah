@@ -5,11 +5,11 @@ Connects surplus food, clothes and ration to street-level people in need across 
 Flutter 3.38 / Dart 3.10, Riverpod, go_router, Supabase (Auth, Postgres + PostGIS, Realtime, Storage).
 
 ## Status
-See [PLAN.md](PLAN.md). Phases 0-4 are done: backend, auth and approval gate, map + nearby search, requests with realtime feed and timeline, offers, surplus listings and provider dashboards. **Phases 5-6 (donor offers, notifications, admin dashboard, polish, release) are open: start with [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md).**
+See [PLAN.md](PLAN.md). Phases 0-5 are done (push delivery via FCM still to be wired): backend, auth and approval gate, map + nearby search, requests with realtime feed and timeline, offers, surplus listings and provider dashboards. **Phase 6 (polish, Urdu audit, impact stats, release) and the FCM wiring are open: start with [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md).**
 
 ## Setup (about 5 minutes)
 1. **Create a Supabase project** at supabase.com.
-2. In the Supabase SQL editor paste the whole of `supabase/setup_all.sql` (migrations 0001-0008 + seed: sectors and demo accounts) and press **Run** once. Regenerate it with `bash supabase/build_setup.sh` after editing a migration.
+2. In the Supabase SQL editor paste the whole of `supabase/setup_all.sql` (migrations 0001-0009 + seed: sectors and demo accounts) and press **Run** once. Regenerate it with `bash supabase/build_setup.sh` after editing a migration.
    Realtime and storage buckets are created by the migrations; enable *Email* auth (and optionally *Phone*) under Authentication -> Providers. For quick testing turn **Confirm email** off.
 3. `copy .env.example .env` and fill `SUPABASE_URL` and `SUPABASE_ANON_KEY` (Project Settings -> API).
 4. `flutter pub get` then `flutter run` (add `-d chrome` / `-d windows` / a device id).

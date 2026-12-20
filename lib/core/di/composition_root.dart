@@ -2,6 +2,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../features/admin/data/admin_repository_impl.dart';
+import '../../features/admin/domain/repositories/admin_repository.dart';
+import '../../features/admin/domain/usecases/admin_usecases.dart';
+import '../../features/donations/data/datasources/donation_remote_data_source.dart';
+import '../../features/donations/data/repositories/donation_repository_impl.dart';
+import '../../features/donations/domain/repositories/donation_repository.dart';
+import '../../features/donations/domain/usecases/donation_usecases.dart';
+import '../../features/notifications/data/datasources/notification_remote_data_source.dart';
+import '../../features/notifications/data/repositories/notification_repository_impl.dart';
+import '../../features/notifications/domain/repositories/notification_repository.dart';
+import '../../features/notifications/domain/usecases/notification_usecases.dart';
+import '../../features/reports/data/report_repository_impl.dart';
+import '../../features/reports/domain/repositories/report_repository.dart';
+import '../../features/reports/domain/usecases/submit_report.dart';
+import '../push/push_service.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repositories.dart';
@@ -105,6 +120,35 @@ final watchAvailableSurplusProvider = Provider((ref) => WatchAvailableSurplus(re
 final watchMyListingsProvider = Provider((ref) => WatchMyListings(ref.watch(surplusRepositoryProvider)));
 final createListingProvider = Provider((ref) => CreateListing(ref.watch(surplusRepositoryProvider)));
 final deactivateListingProvider = Provider((ref) => DeactivateListing(ref.watch(surplusRepositoryProvider)));
+
+// ---- donations / notifications / reports / admin --------------------------------------------------------------------
+final donationRepositoryProvider = Provider<DonationRepository>((ref) => DonationRepositoryImpl(SupabaseDonationRemoteDataSource(ref.watch(supabaseClientProvider))));
+final watchMyDonationsProvider = Provider((ref) => WatchMyDonations(ref.watch(donationRepositoryProvider)));
+final createDonationOfferProvider = Provider((ref) => CreateDonationOffer(ref.watch(donationRepositoryProvider)));
+final respondDonationOfferProvider = Provider((ref) => RespondDonationOffer(ref.watch(donationRepositoryProvider)));
+
+final _notificationRepositoryImplProvider = Provider((ref) => NotificationRepositoryImpl(SupabaseNotificationRemoteDataSource(ref.watch(supabaseClientProvider))));
+final notificationRepositoryProvider = Provider<NotificationRepository>((ref) => ref.watch(_notificationRepositoryImplProvider));
+final deviceTokenRepositoryProvider = Provider<DeviceTokenRepository>((ref) => ref.watch(_notificationRepositoryImplProvider));
+final watchNotificationsProvider = Provider((ref) => WatchNotifications(ref.watch(notificationRepositoryProvider)));
+final markNotificationReadProvider = Provider((ref) => MarkNotificationRead(ref.watch(notificationRepositoryProvider)));
+final markAllNotificationsReadProvider = Provider((ref) => MarkAllNotificationsRead(ref.watch(notificationRepositoryProvider)));
+final registerDeviceTokenProvider = Provider((ref) => RegisterDeviceToken(ref.watch(deviceTokenRepositoryProvider)));
+final unregisterDeviceTokenProvider = Provider((ref) => UnregisterDeviceToken(ref.watch(deviceTokenRepositoryProvider)));
+
+/// Bind a Firebase implementation here to enable push (see DEVELOPER_GUIDE.md).
+final pushServiceProvider = Provider<PushService>((ref) => const NoopPushService());
+
+final reportRepositoryProvider = Provider<ReportRepository>((ref) => SupabaseReportRepository(ref.watch(supabaseClientProvider)));
+final submitReportProvider = Provider((ref) => SubmitReport(ref.watch(reportRepositoryProvider)));
+
+final adminRepositoryProvider = Provider<AdminRepository>((ref) => SupabaseAdminRepository(ref.watch(supabaseClientProvider)));
+final getAdminStatsProvider = Provider((ref) => GetAdminStats(ref.watch(adminRepositoryProvider)));
+final watchAdminUsersProvider = Provider((ref) => WatchAdminUsers(ref.watch(adminRepositoryProvider)));
+final watchAdminReportsProvider = Provider((ref) => WatchAdminReports(ref.watch(adminRepositoryProvider)));
+final setUserVerificationProvider = Provider((ref) => SetUserVerification(ref.watch(adminRepositoryProvider)));
+final setUserBannedProvider = Provider((ref) => SetUserBanned(ref.watch(adminRepositoryProvider)));
+final resolveReportProvider = Provider((ref) => ResolveReport(ref.watch(adminRepositoryProvider)));
 
 // ---- photos ---------------------------------------------------------------------------------------------------------
 final photoStorageProvider = Provider<PhotoStorage>((ref) => SupabasePhotoStorage(ref.watch(supabaseClientProvider)));

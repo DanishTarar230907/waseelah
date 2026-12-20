@@ -1213,6 +1213,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set your branch location on the dashboard before publishing surplus.'**
   String get setBranchFirst;
+
+  /// No description provided for @donationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations'**
+  String get donationsTitle;
+
+  /// No description provided for @offerDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer a donation'**
+  String get offerDonation;
+
+  /// No description provided for @donationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to donate?'**
+  String get donationDescription;
+
+  /// No description provided for @donationMode.
+  ///
+  /// In en, this message translates to:
+  /// **'How will it reach them?'**
+  String get donationMode;
+
+  /// No description provided for @modePickup.
+  ///
+  /// In en, this message translates to:
+  /// **'They pick it up'**
+  String get modePickup;
+
+  /// No description provided for @modeDropoff.
+  ///
+  /// In en, this message translates to:
+  /// **'I drop it off'**
+  String get modeDropoff;
+
+  /// No description provided for @donationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation offer sent'**
+  String get donationSent;
+
+  /// No description provided for @myDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'My donation offers'**
+  String get myDonations;
+
+  /// No description provided for @donationInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation offers'**
+  String get donationInbox;
+
+  /// No description provided for @noDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'No donation offers yet.'**
+  String get noDonations;
+
+  /// No description provided for @donationFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String donationFrom(String name);
+
+  /// No description provided for @donationTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To {name}'**
+  String donationTo(String name);
+
+  /// No description provided for @donationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get donationPending;
+
+  /// No description provided for @donationAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get donationAccepted;
+
+  /// No description provided for @donationDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get donationDeclined;
+
+  /// No description provided for @donationCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get donationCompleted;
+
+  /// No description provided for @donationCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get donationCancelled;
+
+  /// No description provided for @actDonationAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get actDonationAccept;
+
+  /// No description provided for @actDonationDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get actDonationDecline;
+
+  /// No description provided for @actDonationComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark completed'**
+  String get actDonationComplete;
+
+  /// No description provided for @actDonationCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel offer'**
+  String get actDonationCancel;
+
+  /// No description provided for @donationUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation offer updated'**
+  String get donationUpdated;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no notifications yet.'**
+  String get noNotifications;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @reportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportAction;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get reportTitle;
+
+  /// No description provided for @reportReason.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong?'**
+  String get reportReason;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. An administrator will review this.'**
+  String get reportSent;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSend;
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration'**
+  String get adminTitle;
+
+  /// No description provided for @adminOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get adminOverview;
+
+  /// No description provided for @statPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending approvals'**
+  String get statPending;
+
+  /// No description provided for @statOpenRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Active requests'**
+  String get statOpenRequests;
+
+  /// No description provided for @statDistributed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered requests'**
+  String get statDistributed;
+
+  /// No description provided for @statPeopleServed.
+  ///
+  /// In en, this message translates to:
+  /// **'People served'**
+  String get statPeopleServed;
+
+  /// No description provided for @statOpenReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Open reports'**
+  String get statOpenReports;
+
+  /// No description provided for @statActiveListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Active listings'**
+  String get statActiveListings;
+
+  /// No description provided for @verificationQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval queue'**
+  String get verificationQueue;
+
+  /// No description provided for @allUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get allUsers;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsTitle;
+
+  /// No description provided for @approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approve;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @banUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Ban'**
+  String get banUser;
+
+  /// No description provided for @unbanUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift ban'**
+  String get unbanUser;
+
+  /// No description provided for @bannedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Banned'**
+  String get bannedLabel;
+
+  /// No description provided for @verifApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get verifApproved;
+
+  /// No description provided for @verifPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get verifPending;
+
+  /// No description provided for @verifRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get verifRejected;
+
+  /// No description provided for @searchUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get searchUsers;
+
+  /// No description provided for @noPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is waiting for approval.'**
+  String get noPending;
+
+  /// No description provided for @noUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found.'**
+  String get noUsers;
+
+  /// No description provided for @noReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports.'**
+  String get noReports;
+
+  /// No description provided for @markReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark reviewed'**
+  String get markReviewed;
+
+  /// No description provided for @dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
+
+  /// No description provided for @targetRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get targetRequest;
+
+  /// No description provided for @targetCandidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidate'**
+  String get targetCandidate;
+
+  /// No description provided for @targetProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get targetProvider;
+
+  /// No description provided for @targetListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing'**
+  String get targetListing;
+
+  /// No description provided for @reportBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {name}'**
+  String reportBy(String name);
+
+  /// No description provided for @userUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'User updated'**
+  String get userUpdated;
+
+  /// No description provided for @reportUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Report updated'**
+  String get reportUpdated;
+
+  /// No description provided for @reportStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get reportStatusOpen;
+
+  /// No description provided for @reportStatusReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get reportStatusReviewed;
+
+  /// No description provided for @reportStatusDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed'**
+  String get reportStatusDismissed;
+
+  /// No description provided for @openTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openTarget;
 }
 
 class _AppLocalizationsDelegate

@@ -170,5 +170,59 @@ begin
   perform pg_temp.reset();
   raise notice 'PASS: offer -> accept -> dispatch flow';
 
+  -- 12. phase 5: donation offers, reports, admin views
+  perform pg_temp.as_user('donor@waseelah.test');
+  select id into oid from create_donation_offer(pg_temp.uid_of('candidate@waseelah.test'), 'Two bags of rice', 2, 'pickup');
+  select count(*) into n from donation_offers_view where id = oid and candidate_name <> '' and donor_name <> '';
+  if n <> 1 then raise exception 'FAIL: donation_offers_view missing'; end if;
+  perform pg_temp.expect_fail(format($q$select respond_donation_offer(%L, 'accepted')$q$, oid), 'forbidden');
+  perform pg_temp.as_user('business@waseelah.test');
+  select count(*) into n from donation_offers_view where id = oid;
+  if n <> 0 then raise exception 'FAIL: stranger can read a donation offer'; end if;
+  perform pg_temp.as_user('candidate@waseelah.test');
+  perform respond_donation_offer(oid, 'accepted');
+  perform pg_temp.expect_fail(format($q$select respond_donation_offer(%L, 'pending')$q$, oid), 'invalid_transition');
+  perform respond_donation_offer(oid, 'completed');
+  perform pg_temp.reset();
+  raise notice 'PASS: donation offer flow';
+
+  perform pg_temp.as_user('donor@waseelah.test');
+  perform pg_temp.expect_fail($q$select submit_report('request', gen_random_uuid(), 'bad')$q$, 'invalid_report');
+  perform submit_report('listing', lid, 'Food looked spoiled at pickup');
+  select count(*) into n from admin_users_view;
+  if n <> 0 then raise exception 'FAIL: non-admin can read admin_users_view'; end if;
+  select count(*) into n from admin_reports_view;
+  if n <> 1 then raise exception 'FAIL: reporter should see only their own report'; end if;
+  perform pg_temp.as_user('business@waseelah.test');
+  select count(*) into n from admin_reports_view;
+  if n <> 0 then raise exception 'FAIL: other users can read reports'; end if;
+  perform pg_temp.as_user('donor@waseelah.test');
+  perform pg_temp.expect_fail($q$select resolve_report((select id from reports limit 1), 'dismissed')$q$, 'forbidden');
+  perform pg_temp.as_user('admin@waseelah.test');
+  select count(*) into n from admin_users_view;
+  if n < 6 then raise exception 'FAIL: admin cannot list users'; end if;
+  select count(*) into n from admin_reports_view where status = 'open';
+  if n < 1 then raise exception 'FAIL: admin cannot see the report'; end if;
+  perform resolve_report((select id from reports limit 1), 'reviewed');
+  perform pg_temp.expect_fail($q$select resolve_report((select id from reports limit 1), 'open')$q$, 'invalid_transition');
+  perform admin_set_verification(pg_temp.uid_of('candidate2@waseelah.test'), 'rejected');
+  perform admin_set_verification(pg_temp.uid_of('candidate2@waseelah.test'), 'approved');
+  perform pg_temp.reset();
+  raise notice 'PASS: reports and admin views';
+
+  perform pg_temp.as_user('donor@waseelah.test');
+  perform register_device_token('token-shared-device-1', 'android');
+  perform pg_temp.as_user('candidate@waseelah.test');
+  perform register_device_token('token-shared-device-1', 'android');
+  select count(*) into n from device_tokens where token = 'token-shared-device-1';
+  if n <> 1 then raise exception 'FAIL: candidate cannot take over the device token'; end if;
+  perform pg_temp.reset();
+  if (select user_id from device_tokens where token = 'token-shared-device-1') <> pg_temp.uid_of('candidate@waseelah.test') then raise exception 'FAIL: token not reassigned'; end if;
+  perform pg_temp.as_user('donor@waseelah.test');
+  select count(*) into n from device_tokens where token = 'token-shared-device-1';
+  if n <> 0 then raise exception 'FAIL: previous user can still see the token'; end if;
+  perform pg_temp.reset();
+  raise notice 'PASS: device tokens follow the signed-in user';
+
   raise notice 'PASS: all database rule checks completed';
 end $$;

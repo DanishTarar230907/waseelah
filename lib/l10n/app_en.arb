@@ -255,5 +255,94 @@
   "activeListings": "Active listings",
   "pendingOffers": "Pending offers",
   "acceptedOffers": "Accepted offers",
-  "setBranchFirst": "Set your branch location on the dashboard before publishing surplus."
+  "setBranchFirst": "Set your branch location on the dashboard before publishing surplus.",
+  "donationsTitle": "Donations",
+  "offerDonation": "Offer a donation",
+  "donationDescription": "What would you like to donate?",
+  "donationMode": "How will it reach them?",
+  "modePickup": "They pick it up",
+  "modeDropoff": "I drop it off",
+  "donationSent": "Donation offer sent",
+  "myDonations": "My donation offers",
+  "donationInbox": "Donation offers",
+  "noDonations": "No donation offers yet.",
+  "donationFrom": "From {name}",
+  "@donationFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "donationTo": "To {name}",
+  "@donationTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "donationPending": "Pending",
+  "donationAccepted": "Accepted",
+  "donationDeclined": "Declined",
+  "donationCompleted": "Completed",
+  "donationCancelled": "Cancelled",
+  "actDonationAccept": "Accept",
+  "actDonationDecline": "Decline",
+  "actDonationComplete": "Mark completed",
+  "actDonationCancel": "Cancel offer",
+  "donationUpdated": "Donation offer updated",
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read",
+  "noNotifications": "You have no notifications yet.",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "reportAction": "Report",
+  "reportTitle": "Report a problem",
+  "reportReason": "What is wrong?",
+  "reportSent": "Thank you. An administrator will review this.",
+  "reportSend": "Send report",
+  "adminTitle": "Administration",
+  "adminOverview": "Overview",
+  "statPending": "Pending approvals",
+  "statOpenRequests": "Active requests",
+  "statDistributed": "Delivered requests",
+  "statPeopleServed": "People served",
+  "statOpenReports": "Open reports",
+  "statActiveListings": "Active listings",
+  "verificationQueue": "Approval queue",
+  "allUsers": "Users",
+  "reportsTitle": "Reports",
+  "approve": "Approve",
+  "reject": "Reject",
+  "banUser": "Ban",
+  "unbanUser": "Lift ban",
+  "bannedLabel": "Banned",
+  "verifApproved": "Approved",
+  "verifPending": "Pending",
+  "verifRejected": "Rejected",
+  "searchUsers": "Search by name",
+  "noPending": "Nobody is waiting for approval.",
+  "noUsers": "No users found.",
+  "noReports": "No reports.",
+  "markReviewed": "Mark reviewed",
+  "dismiss": "Dismiss",
+  "targetRequest": "Request",
+  "targetCandidate": "Candidate",
+  "targetProvider": "Provider",
+  "targetListing": "Listing",
+  "reportBy": "Reported by {name}",
+  "@reportBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userUpdated": "User updated",
+  "reportUpdated": "Report updated",
+  "reportStatusOpen": "Open",
+  "reportStatusReviewed": "Reviewed",
+  "reportStatusDismissed": "Dismissed",
+  "openTarget": "Open"
 }

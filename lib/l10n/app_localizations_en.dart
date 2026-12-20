@@ -597,4 +597,214 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setBranchFirst =>
       'Set your branch location on the dashboard before publishing surplus.';
+
+  @override
+  String get donationsTitle => 'Donations';
+
+  @override
+  String get offerDonation => 'Offer a donation';
+
+  @override
+  String get donationDescription => 'What would you like to donate?';
+
+  @override
+  String get donationMode => 'How will it reach them?';
+
+  @override
+  String get modePickup => 'They pick it up';
+
+  @override
+  String get modeDropoff => 'I drop it off';
+
+  @override
+  String get donationSent => 'Donation offer sent';
+
+  @override
+  String get myDonations => 'My donation offers';
+
+  @override
+  String get donationInbox => 'Donation offers';
+
+  @override
+  String get noDonations => 'No donation offers yet.';
+
+  @override
+  String donationFrom(String name) {
+    return 'From $name';
+  }
+
+  @override
+  String donationTo(String name) {
+    return 'To $name';
+  }
+
+  @override
+  String get donationPending => 'Pending';
+
+  @override
+  String get donationAccepted => 'Accepted';
+
+  @override
+  String get donationDeclined => 'Declined';
+
+  @override
+  String get donationCompleted => 'Completed';
+
+  @override
+  String get donationCancelled => 'Cancelled';
+
+  @override
+  String get actDonationAccept => 'Accept';
+
+  @override
+  String get actDonationDecline => 'Decline';
+
+  @override
+  String get actDonationComplete => 'Mark completed';
+
+  @override
+  String get actDonationCancel => 'Cancel offer';
+
+  @override
+  String get donationUpdated => 'Donation offer updated';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get noNotifications => 'You have no notifications yet.';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get reportAction => 'Report';
+
+  @override
+  String get reportTitle => 'Report a problem';
+
+  @override
+  String get reportReason => 'What is wrong?';
+
+  @override
+  String get reportSent => 'Thank you. An administrator will review this.';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get adminTitle => 'Administration';
+
+  @override
+  String get adminOverview => 'Overview';
+
+  @override
+  String get statPending => 'Pending approvals';
+
+  @override
+  String get statOpenRequests => 'Active requests';
+
+  @override
+  String get statDistributed => 'Delivered requests';
+
+  @override
+  String get statPeopleServed => 'People served';
+
+  @override
+  String get statOpenReports => 'Open reports';
+
+  @override
+  String get statActiveListings => 'Active listings';
+
+  @override
+  String get verificationQueue => 'Approval queue';
+
+  @override
+  String get allUsers => 'Users';
+
+  @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get banUser => 'Ban';
+
+  @override
+  String get unbanUser => 'Lift ban';
+
+  @override
+  String get bannedLabel => 'Banned';
+
+  @override
+  String get verifApproved => 'Approved';
+
+  @override
+  String get verifPending => 'Pending';
+
+  @override
+  String get verifRejected => 'Rejected';
+
+  @override
+  String get searchUsers => 'Search by name';
+
+  @override
+  String get noPending => 'Nobody is waiting for approval.';
+
+  @override
+  String get noUsers => 'No users found.';
+
+  @override
+  String get noReports => 'No reports.';
+
+  @override
+  String get markReviewed => 'Mark reviewed';
+
+  @override
+  String get dismiss => 'Dismiss';
+
+  @override
+  String get targetRequest => 'Request';
+
+  @override
+  String get targetCandidate => 'Candidate';
+
+  @override
+  String get targetProvider => 'Provider';
+
+  @override
+  String get targetListing => 'Listing';
+
+  @override
+  String reportBy(String name) {
+    return 'Reported by $name';
+  }
+
+  @override
+  String get userUpdated => 'User updated';
+
+  @override
+  String get reportUpdated => 'Report updated';
+
+  @override
+  String get reportStatusOpen => 'Open';
+
+  @override
+  String get reportStatusReviewed => 'Reviewed';
+
+  @override
+  String get reportStatusDismissed => 'Dismissed';
+
+  @override
+  String get openTarget => 'Open';
 }

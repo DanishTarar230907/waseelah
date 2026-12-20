@@ -14,6 +14,8 @@ import '../../domain/entities/delivery_request.dart';
 import '../../domain/entities/request_enums.dart';
 import '../../domain/entities/request_state_machine.dart';
 import '../../../offers/presentation/widgets/offers_section.dart';
+import '../../../reports/domain/entities/report.dart';
+import '../../../reports/presentation/widgets/report_sheet.dart';
 import '../providers/request_providers.dart';
 import '../widgets/request_labels.dart';
 import '../widgets/status_timeline.dart';
@@ -28,7 +30,7 @@ class RequestDetailPage extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final request = ref.watch(requestDetailProvider(requestId));
     return Scaffold(
-      appBar: AppBar(title: Text(l.detailsTitle)),
+      appBar: AppBar(title: Text(l.detailsTitle), actions: [IconButton(tooltip: l.reportAction, icon: const Icon(Icons.flag_outlined), onPressed: () => showReportSheet(context, target: ReportTarget.request, targetId: requestId))]),
       body: request.when(
         loading: () => const LoadingView(),
         error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(requestDetailProvider(requestId))),

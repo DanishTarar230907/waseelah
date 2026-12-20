@@ -5,8 +5,10 @@ import '../../../../core/utils/locale_controller.dart';
 import '../../../../core/widgets/common_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/entities/app_profile.dart';
+import '../../../notifications/presentation/providers/notification_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../auth/presentation/widgets/labels.dart';
+import '../../../notifications/presentation/widgets/notification_bell.dart';
 
 /// Landing screen for every role. Role-specific sections are added by later features as extra [sections]; this
 /// shell only knows about the profile, so new roles/features extend it instead of modifying it.
@@ -19,10 +21,12 @@ class RoleDashboardPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    ref.watch(pushRegistrationProvider); // registers this device for push while signed in (no-op until FCM is bound)
     return Scaffold(
       appBar: AppBar(
         title: Text(l.appName),
         actions: [
+          const NotificationBell(),
           TextButton(onPressed: () => ref.read(localeProvider.notifier).toggle(), child: Text(l.language)),
           IconButton(tooltip: l.signOut, icon: const Icon(Icons.logout), onPressed: () => ref.read(authControllerProvider.notifier).signOut()),
         ],

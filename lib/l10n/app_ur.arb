@@ -255,5 +255,94 @@
   "activeListings": "فعال فہرستیں",
   "pendingOffers": "زیر غور پیشکشیں",
   "acceptedOffers": "قبول شدہ پیشکشیں",
-  "setBranchFirst": "فاضل خوراک شائع کرنے سے پہلے ڈیش بورڈ پر اپنی برانچ کی جگہ مقرر کریں۔"
+  "setBranchFirst": "فاضل خوراک شائع کرنے سے پہلے ڈیش بورڈ پر اپنی برانچ کی جگہ مقرر کریں۔",
+  "donationsTitle": "عطیات",
+  "offerDonation": "عطیہ پیش کریں",
+  "donationDescription": "آپ کیا عطیہ کرنا چاہتے ہیں؟",
+  "donationMode": "یہ ان تک کیسے پہنچے گا؟",
+  "modePickup": "وہ خود لے جائیں",
+  "modeDropoff": "میں پہنچا دوں گا",
+  "donationSent": "عطیے کی پیشکش بھیج دی گئی",
+  "myDonations": "میری عطیہ پیشکشیں",
+  "donationInbox": "عطیہ پیشکشیں",
+  "noDonations": "ابھی کوئی عطیہ پیشکش نہیں۔",
+  "donationFrom": "{name} کی طرف سے",
+  "@donationFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "donationTo": "{name} کے لیے",
+  "@donationTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "donationPending": "زیر غور",
+  "donationAccepted": "قبول شدہ",
+  "donationDeclined": "مسترد",
+  "donationCompleted": "مکمل",
+  "donationCancelled": "منسوخ",
+  "actDonationAccept": "قبول کریں",
+  "actDonationDecline": "مسترد کریں",
+  "actDonationComplete": "مکمل نشان زد کریں",
+  "actDonationCancel": "پیشکش منسوخ کریں",
+  "donationUpdated": "عطیہ پیشکش اپ ڈیٹ ہو گئی",
+  "notificationsTitle": "اطلاعات",
+  "markAllRead": "سب پڑھے ہوئے نشان زد کریں",
+  "noNotifications": "ابھی کوئی اطلاع نہیں۔",
+  "today": "آج",
+  "yesterday": "کل",
+  "reportAction": "رپورٹ کریں",
+  "reportTitle": "مسئلے کی رپورٹ کریں",
+  "reportReason": "کیا مسئلہ ہے؟",
+  "reportSent": "شکریہ۔ ایک منتظم اس کا جائزہ لے گا۔",
+  "reportSend": "رپورٹ بھیجیں",
+  "adminTitle": "انتظامیہ",
+  "adminOverview": "جائزہ",
+  "statPending": "زیر التوا منظوریاں",
+  "statOpenRequests": "فعال درخواستیں",
+  "statDistributed": "پہنچائی گئی درخواستیں",
+  "statPeopleServed": "مستفید افراد",
+  "statOpenReports": "کھلی رپورٹیں",
+  "statActiveListings": "فعال فہرستیں",
+  "verificationQueue": "منظوری کی قطار",
+  "allUsers": "صارفین",
+  "reportsTitle": "رپورٹیں",
+  "approve": "منظور کریں",
+  "reject": "مسترد کریں",
+  "banUser": "پابندی لگائیں",
+  "unbanUser": "پابندی ہٹائیں",
+  "bannedLabel": "پابندی شدہ",
+  "verifApproved": "منظور شدہ",
+  "verifPending": "زیر غور",
+  "verifRejected": "مسترد",
+  "searchUsers": "نام سے تلاش کریں",
+  "noPending": "کوئی منظوری کا منتظر نہیں۔",
+  "noUsers": "کوئی صارف نہیں ملا۔",
+  "noReports": "کوئی رپورٹ نہیں۔",
+  "markReviewed": "جائزہ مکمل",
+  "dismiss": "خارج کریں",
+  "targetRequest": "درخواست",
+  "targetCandidate": "امیدوار",
+  "targetProvider": "فراہم کنندہ",
+  "targetListing": "فہرست",
+  "reportBy": "{name} نے رپورٹ کیا",
+  "@reportBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userUpdated": "صارف اپ ڈیٹ ہو گیا",
+  "reportUpdated": "رپورٹ اپ ڈیٹ ہو گئی",
+  "reportStatusOpen": "کھلی",
+  "reportStatusReviewed": "جائزہ لیا گیا",
+  "reportStatusDismissed": "خارج",
+  "openTarget": "کھولیں"
 }

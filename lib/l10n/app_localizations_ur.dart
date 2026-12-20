@@ -599,4 +599,214 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get setBranchFirst =>
       'فاضل خوراک شائع کرنے سے پہلے ڈیش بورڈ پر اپنی برانچ کی جگہ مقرر کریں۔';
+
+  @override
+  String get donationsTitle => 'عطیات';
+
+  @override
+  String get offerDonation => 'عطیہ پیش کریں';
+
+  @override
+  String get donationDescription => 'آپ کیا عطیہ کرنا چاہتے ہیں؟';
+
+  @override
+  String get donationMode => 'یہ ان تک کیسے پہنچے گا؟';
+
+  @override
+  String get modePickup => 'وہ خود لے جائیں';
+
+  @override
+  String get modeDropoff => 'میں پہنچا دوں گا';
+
+  @override
+  String get donationSent => 'عطیے کی پیشکش بھیج دی گئی';
+
+  @override
+  String get myDonations => 'میری عطیہ پیشکشیں';
+
+  @override
+  String get donationInbox => 'عطیہ پیشکشیں';
+
+  @override
+  String get noDonations => 'ابھی کوئی عطیہ پیشکش نہیں۔';
+
+  @override
+  String donationFrom(String name) {
+    return '$name کی طرف سے';
+  }
+
+  @override
+  String donationTo(String name) {
+    return '$name کے لیے';
+  }
+
+  @override
+  String get donationPending => 'زیر غور';
+
+  @override
+  String get donationAccepted => 'قبول شدہ';
+
+  @override
+  String get donationDeclined => 'مسترد';
+
+  @override
+  String get donationCompleted => 'مکمل';
+
+  @override
+  String get donationCancelled => 'منسوخ';
+
+  @override
+  String get actDonationAccept => 'قبول کریں';
+
+  @override
+  String get actDonationDecline => 'مسترد کریں';
+
+  @override
+  String get actDonationComplete => 'مکمل نشان زد کریں';
+
+  @override
+  String get actDonationCancel => 'پیشکش منسوخ کریں';
+
+  @override
+  String get donationUpdated => 'عطیہ پیشکش اپ ڈیٹ ہو گئی';
+
+  @override
+  String get notificationsTitle => 'اطلاعات';
+
+  @override
+  String get markAllRead => 'سب پڑھے ہوئے نشان زد کریں';
+
+  @override
+  String get noNotifications => 'ابھی کوئی اطلاع نہیں۔';
+
+  @override
+  String get today => 'آج';
+
+  @override
+  String get yesterday => 'کل';
+
+  @override
+  String get reportAction => 'رپورٹ کریں';
+
+  @override
+  String get reportTitle => 'مسئلے کی رپورٹ کریں';
+
+  @override
+  String get reportReason => 'کیا مسئلہ ہے؟';
+
+  @override
+  String get reportSent => 'شکریہ۔ ایک منتظم اس کا جائزہ لے گا۔';
+
+  @override
+  String get reportSend => 'رپورٹ بھیجیں';
+
+  @override
+  String get adminTitle => 'انتظامیہ';
+
+  @override
+  String get adminOverview => 'جائزہ';
+
+  @override
+  String get statPending => 'زیر التوا منظوریاں';
+
+  @override
+  String get statOpenRequests => 'فعال درخواستیں';
+
+  @override
+  String get statDistributed => 'پہنچائی گئی درخواستیں';
+
+  @override
+  String get statPeopleServed => 'مستفید افراد';
+
+  @override
+  String get statOpenReports => 'کھلی رپورٹیں';
+
+  @override
+  String get statActiveListings => 'فعال فہرستیں';
+
+  @override
+  String get verificationQueue => 'منظوری کی قطار';
+
+  @override
+  String get allUsers => 'صارفین';
+
+  @override
+  String get reportsTitle => 'رپورٹیں';
+
+  @override
+  String get approve => 'منظور کریں';
+
+  @override
+  String get reject => 'مسترد کریں';
+
+  @override
+  String get banUser => 'پابندی لگائیں';
+
+  @override
+  String get unbanUser => 'پابندی ہٹائیں';
+
+  @override
+  String get bannedLabel => 'پابندی شدہ';
+
+  @override
+  String get verifApproved => 'منظور شدہ';
+
+  @override
+  String get verifPending => 'زیر غور';
+
+  @override
+  String get verifRejected => 'مسترد';
+
+  @override
+  String get searchUsers => 'نام سے تلاش کریں';
+
+  @override
+  String get noPending => 'کوئی منظوری کا منتظر نہیں۔';
+
+  @override
+  String get noUsers => 'کوئی صارف نہیں ملا۔';
+
+  @override
+  String get noReports => 'کوئی رپورٹ نہیں۔';
+
+  @override
+  String get markReviewed => 'جائزہ مکمل';
+
+  @override
+  String get dismiss => 'خارج کریں';
+
+  @override
+  String get targetRequest => 'درخواست';
+
+  @override
+  String get targetCandidate => 'امیدوار';
+
+  @override
+  String get targetProvider => 'فراہم کنندہ';
+
+  @override
+  String get targetListing => 'فہرست';
+
+  @override
+  String reportBy(String name) {
+    return '$name نے رپورٹ کیا';
+  }
+
+  @override
+  String get userUpdated => 'صارف اپ ڈیٹ ہو گیا';
+
+  @override
+  String get reportUpdated => 'رپورٹ اپ ڈیٹ ہو گئی';
+
+  @override
+  String get reportStatusOpen => 'کھلی';
+
+  @override
+  String get reportStatusReviewed => 'جائزہ لیا گیا';
+
+  @override
+  String get reportStatusDismissed => 'خارج';
+
+  @override
+  String get openTarget => 'کھولیں';
 }

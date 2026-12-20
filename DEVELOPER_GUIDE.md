@@ -56,7 +56,7 @@ The authoritative state machine is in Postgres (`request_transition_allowed`, `_
 | 2 | sectors, GPS + map (flutter_map behind `MapService`), nearby candidates/requests/providers, "set my spot" | done |
 | 3 | requests: create, realtime feed, filters, detail with timeline, state machine | done |
 | 4 | offers, surplus listings, provider dashboard, expiry countdown, proof-photo upload | done |
-| **5** | **donor offers, notifications (+ push), admin dashboard** | **TO DO (section 8)** |
+| 5 | donor offers, in-app notifications, admin dashboard, reports | **done**, except real FCM push delivery (section 8.2, "What is left") |
 | **6** | **polish, Urdu completeness, impact stats, tests, release APK, bug sweep** | **TO DO (section 9)** |
 
 Quality at handover: `flutter analyze` is clean, `flutter test` passes (83 tests), `flutter build web` compiles,
@@ -199,7 +199,22 @@ RPCs raise messages with a prefix; `supabase_guard.dart` maps them: `invalid_tra
 
 ---
 
-## 8. PHASE 5 - what you must build
+## 8. PHASE 5 - delivered, and what is left
+
+**Delivered (migration 0009 + Dart):** donor offers (`/donations`, "Offer a donation" in the candidate map sheet), in-app notifications
+(bell with live unread count on every dashboard, `/notifications`, deep links to the request or donations page, mark read / mark all read),
+reports (flag button on requests, listings and map sheets, `submit_report`), admin dashboard (`admin_stats` tiles, approval queue
+`/admin/verifications`, users with ban/unban `/admin/users`, report moderation `/admin/reports`), a push-ready architecture
+(`PushService` interface bound to a no-op, device tokens via `register_device_token` RPC, `pushRegistrationProvider`), and two Edge
+Functions in `supabase/functions/` (`push-notification`, `expire-stale`).
+**Run `supabase/migrations/0009_phase5.sql` on your Supabase project** (on its own, not `setup_all.sql`).
+
+**What is left for Phase 5 (needs accounts/keys that cannot live in the repo):**
+1. Real FCM push: create a Firebase project, add `firebase_core` + `firebase_messaging`, `google-services.json`, implement `PushService` (see `lib/core/push/push_service.dart`) and bind it in `composition_root.dart` (`pushServiceProvider`). Handle foreground/tapped messages with `go_router` using `AppNotification.route` logic.
+2. Deploy the Edge Functions and create the Database Webhook (instructions are at the top of `supabase/functions/push-notification/index.ts`); schedule `expire-stale` if `pg_cron` is not available.
+3. Optional: show contact details to the two parties after a donation offer is accepted (needs a new RLS policy; see 8.1).
+
+The original task list below is kept as the specification. Items marked above as delivered are done; the push parts of 8.2 are the open ones.
 
 Create the empty feature folders first (`lib/features/donations`, `notifications`, `admin` each with `domain/{entities,repositories,usecases}`, `data/{models,datasources,repositories}`, `presentation/{pages,providers,widgets}`) and follow the recipe in section 5. The database side already exists (functions, tables, RLS, realtime); you mainly need Dart code, one Edge Function, and a couple of small migrations if you need extra queries.
 

@@ -4,6 +4,8 @@ import '../../../../core/storage/photo_storage.dart';
 import '../../../../core/widgets/expiry_countdown.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../requests/presentation/widgets/storage_image.dart';
+import '../../../reports/domain/entities/report.dart';
+import '../../../reports/presentation/widgets/report_sheet.dart';
 import '../../domain/entities/surplus_listing.dart';
 
 class ListingCard extends StatelessWidget {
@@ -37,6 +39,7 @@ class ListingCard extends StatelessWidget {
             if (available) ExpiryCountdown(expiresAt: listing.expiresAt) else Text(listing.isActive ? l.expiredLabel : l.listingInactive, style: TextStyle(color: Colors.grey.shade600, fontSize: 12, fontWeight: FontWeight.w600)),
             if (distanceText != null) ...[const SizedBox(width: 12), Text(distanceText!, style: theme.textTheme.bodySmall)],
             const Spacer(),
+            IconButton(tooltip: l.reportAction, icon: const Icon(Icons.flag_outlined, size: 20), onPressed: () => showReportSheet(context, target: ReportTarget.listing, targetId: listing.id)),
             ?trailing,
           ]),
         ]),
