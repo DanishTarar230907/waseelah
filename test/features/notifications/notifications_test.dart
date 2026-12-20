@@ -28,6 +28,10 @@ class FakePush implements PushService {
   @override
   Stream<String> get onTokenRefresh => const Stream.empty();
   @override
+  Stream<String> get onTapRoute => const Stream.empty();
+  @override
+  Future<String?> initialRoute() async => null;
+  @override
   String get platform => 'android';
 }
 

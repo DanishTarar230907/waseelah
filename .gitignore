@@ -46,3 +46,6 @@ app.*.map.json
 
 # Secrets
 .env
+
+# Firebase client config: per-developer Firebase project (see DEVELOPER_GUIDE.md, push section)
+android/app/google-services.json

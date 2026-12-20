@@ -17,7 +17,7 @@ Full detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). **Handover and remain
 - [x] **Phase 2** - sectors UI, location + map (flutter_map behind `MapService`), candidate registration per sector, nearby candidates (PostGIS RPC already in `0003`)
 - [x] **Phase 3** - requests: create, realtime feed, filters, detail page with timeline, request state machine (domain) + tests
 - [x] **Phase 4** - offers + surplus listings, provider dashboards, expiry countdown, lifecycle with proof-photo upload
-- [x] **Phase 5** - donor offers, in-app notifications, reports, admin dashboard; push-ready (Edge Function written, `PushService` interface). **Open:** bind a real FCM `PushService` + deploy the webhook (see DEVELOPER_GUIDE.md section 8)
+- [x] **Phase 5** - donor offers, in-app notifications, reports, admin dashboard; FCM client + Edge Function written. **Open:** deploy the webhook and test push on a device (see DEVELOPER_GUIDE.md section 8)
 - [ ] **Phase 6** - polish, Urdu completeness, impact stats, remaining tests, release APK, bug sweep
 
 ## Done in the backend ahead of the Flutter work

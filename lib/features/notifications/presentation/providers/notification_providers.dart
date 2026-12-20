@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/di/composition_root.dart';
 import '../../../../core/result/result.dart';
 import '../../../../core/usecase/usecase.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../domain/entities/app_notification.dart';
 
@@ -51,4 +52,15 @@ final pushRegistrationProvider = Provider<void>((ref) {
     final t = current;
     if (t != null) unregister(t); // best effort: the next user's registration also takes the token over
   });
+});
+
+/// Opens the screen a tapped push notification points to (while running or when it launched the app).
+final pushNavigationProvider = Provider<void>((ref) {
+  final push = ref.read(pushServiceProvider);
+  final router = ref.read(routerProvider);
+  push.initialRoute().then((r) {
+    if (r != null) router.push(r);
+  });
+  final sub = push.onTapRoute.listen(router.push);
+  ref.onDispose(sub.cancel);
 });
